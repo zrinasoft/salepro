@@ -56,37 +56,37 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 
 	Route::get('role/permission/{id}', [RoleController::class, 'permission'])->name('role.permission');
 	Route::post('role/set_permission', [RoleController::class, 'setPermission'])->name('role.setPermission');
-	Route::resource('role', 'RoleController');
+	Route::resource('role', RoleController::class);
 
 	Route::post('importunit', [UnitController::class, 'importUnit'])->name('unit.import');
 	Route::post('unit/deletebyselection', [UnitController::class, 'deleteBySelection']);
 	Route::get('unit/lims_unit_search', [UnitController::class, 'limsUnitSearch'])->name('unit.search');
-	Route::resource('unit', 'UnitController');
+	Route::resource('unit', UnitController::class);
 
 	Route::post('category/import', [CategoryController::class, 'import'])->name('category.import');
 	Route::post('category/deletebyselection', [CategoryController::class, 'deleteBySelection']);
 	Route::post('category/category-data', [CategoryController::class, 'categoryData']);
-	Route::resource('category', 'CategoryController');
+	Route::resource('category', CategoryController::class);
 
 	Route::post('importbrand', [BrandController::class, 'importBrand'])->name('brand.import');
 	Route::post('brand/deletebyselection', [BrandController::class, 'deleteBySelection']);
 	Route::get('brand/lims_brand_search', [BrandController::class, 'limsBrandSearch'])->name('brand.search');
-	Route::resource('brand', 'BrandController');
+	Route::resource('brand', BrandController::class);
 
 	Route::post('importsupplier', [SupplierController::class, 'importSupplier'])->name('supplier.import');
 	Route::post('supplier/deletebyselection', [SupplierController::class, 'deleteBySelection']);
 	Route::get('supplier/lims_supplier_search', [SupplierController::class, 'limsSupplierSearch'])->name('supplier.search');
-	Route::resource('supplier', 'SupplierController');
+	Route::resource('supplier', SupplierController::class);
 
 	Route::post('importwarehouse', [WarehouseController::class, 'importWarehouse'])->name('warehouse.import');
 	Route::post('warehouse/deletebyselection', [WarehouseController::class, 'deleteBySelection']);
 	Route::get('warehouse/lims_warehouse_search', [WarehouseController::class, 'limsWarehouseSearch'])->name('warehouse.search');
-	Route::resource('warehouse', 'WarehouseController');
+	Route::resource('warehouse', WarehouseController::class);
 
 	Route::post('importtax', [TaxController::class, 'importTax'])->name('tax.import');
 	Route::post('tax/deletebyselection', [TaxController::class, 'deleteBySelection']);
 	Route::get('tax/lims_tax_search', [TaxController::class, 'limsTaxSearch'])->name('tax.search');
-	Route::resource('tax', 'TaxController');
+	Route::resource('tax', TaxController::class);
 
 	//Route::get('products/getbarcode', [ProductController::class, 'getBarcode']);
 	Route::post('products/product-data', [ProductController::class, 'productData']);
@@ -102,12 +102,12 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('products/lims_product_search', [ProductController::class, 'limsProductSearch'])->name('product.search');
 	Route::post('products/deletebyselection', [ProductController::class, 'deleteBySelection']);
 	Route::post('products/update', [ProductController::class, 'updateProduct']);
-	Route::resource('products', 'ProductController');
+	Route::resource('products', ProductController::class);
 
 	Route::post('importcustomer_group', [CustomerGroupController::class, 'importCustomerGroup'])->name('customer_group.import');
 	Route::post('customer_group/deletebyselection', [CustomerGroupController::class, 'deleteBySelection']);
 	Route::get('customer_group/lims_customer_group_search', [CustomerGroupController::class, 'limsCustomerGroupSearch'])->name('customer_group.search');
-	Route::resource('customer_group', 'CustomerGroupController');
+	Route::resource('customer_group', CustomerGroupController::class);
 
 	Route::post('importcustomer', [CustomerController::class, 'importCustomer'])->name('customer.import');
 	Route::get('customer/getDeposit/{id}', [CustomerController::class, 'getDeposit']);
@@ -116,12 +116,12 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::post('customer/deleteDeposit', [CustomerController::class, 'deleteDeposit'])->name('customer.deleteDeposit');
 	Route::post('customer/deletebyselection', [CustomerController::class, 'deleteBySelection']);
 	Route::get('customer/lims_customer_search', [CustomerController::class, 'limsCustomerSearch'])->name('customer.search');
-	Route::resource('customer', 'CustomerController');
+	Route::resource('customer', CustomerController::class);
 
 	Route::post('importbiller', [BillerController::class, 'importBiller'])->name('biller.import');
 	Route::post('biller/deletebyselection', [BillerController::class, 'deleteBySelection']);
 	Route::get('biller/lims_biller_search', [BillerController::class, 'limsBillerSearch'])->name('biller.search');
-	Route::resource('biller', 'BillerController');
+	Route::resource('biller', BillerController::class);
 
 	Route::post('sales/sale-data', [SaleController::class, 'saleData']);
 	Route::post('sales/sendmail', [SaleController::class, 'sendMail'])->name('sale.sendmail');
@@ -148,7 +148,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('sales/print-last-reciept', [SaleController::class, 'printLastReciept'])->name('sales.printLastReciept');
 	Route::get('sales/today-sale', [SaleController::class, 'todaySale']);
 	Route::get('sales/today-profit/{warehouse_id}', [SaleController::class, 'todayProfit']);
-	Route::resource('sales', 'SaleController');
+	Route::resource('sales', SaleController::class);
 
 	Route::get('delivery', [DeliveryController::class, 'index'])->name('delivery.index');
 	Route::get('delivery/product_delivery/{id}',[DeliveryController::class, 'productDeliveryData']);
@@ -180,7 +180,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('purchases/purchase_by_csv', [PurchaseController::class, 'purchaseByCsv']);
 	Route::post('importpurchase', [PurchaseController::class, 'importPurchase'])->name('purchase.import');
 	Route::post('purchases/deletebyselection', [PurchaseController::class, 'deleteBySelection']);
-	Route::resource('purchases', 'PurchaseController');
+	Route::resource('purchases', PurchaseController::class);
 
 	Route::get('transfers/product_transfer/{id}',[TransferController::class, 'productTransferData']);
 	Route::get('transfers/transfer_by_csv', [TransferController::class, 'transferByCsv']);
@@ -188,12 +188,12 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('transfers/getproduct/{id}', [TransferController::class, 'getProduct'])->name('transfer.getproduct');
 	Route::get('transfers/lims_product_search', [TransferController::class, 'limsProductSearch'])->name('product_transfer.search');
 	Route::post('transfers/deletebyselection', [TransferController::class, 'deleteBySelection']);
-	Route::resource('transfers', 'TransferController');
+	Route::resource('transfers', TransferController::class);
 
 	Route::get('qty_adjustment/getproduct/{id}', [AdjustmentController::class, 'getProduct'])->name('adjustment.getproduct');
 	Route::get('qty_adjustment/lims_product_search', [AdjustmentController::class, 'limsProductSearch'])->name('product_adjustment.search');
 	Route::post('qty_adjustment/deletebyselection', [AdjustmentController::class, 'deleteBySelection']);
-	Route::resource('qty_adjustment', 'AdjustmentController');
+	Route::resource('qty_adjustment', AdjustmentController::class);
 
 	Route::get('return-sale/getcustomergroup/{id}', [ReturnController::class, 'getCustomerGroup'])->name('return-sale.getcustomergroup');
 	Route::post('return-sale/sendmail', [ReturnController::class, 'sendMail'])->name('return-sale.sendmail');
@@ -201,7 +201,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('return-sale/lims_product_search', [ReturnController::class, 'limsProductSearch'])->name('product_return-sale.search');
 	Route::get('return-sale/product_return/{id}',[ReturnController::class, 'productReturnData']);
 	Route::post('return-sale/deletebyselection', [ReturnController::class, 'deleteBySelection']);
-	Route::resource('return-sale', 'ReturnController');
+	Route::resource('return-sale', ReturnController::class);
 
 	Route::get('return-purchase/getcustomergroup/{id}', [ReturnPurchaseController::class, 'getCustomerGroup'])->name('return-purchase.getcustomergroup');
 	Route::post('return-purchase/sendmail', [ReturnPurchaseController::class, 'sendMail'])->name('return-purchase.sendmail');
@@ -209,7 +209,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('return-purchase/lims_product_search', [ReturnPurchaseController::class, 'limsProductSearch'])->name('product_return-purchase.search');
 	Route::get('return-purchase/product_return/{id}',[ReturnPurchaseController::class, 'productReturnData']);
 	Route::post('return-purchase/deletebyselection', [ReturnPurchaseController::class, 'deleteBySelection']);
-	Route::resource('return-purchase', 'ReturnPurchaseController');
+	Route::resource('return-purchase', ReturnPurchaseController::class);
 
 	Route::get('report/product_quantity_alert', [ReportController::class, 'productQuantityAlert'])->name('report.qtyAlert');
 	Route::get('report/warehouse_stock', [ReportController::class, 'warehouseStock'])->name('report.warehouseStock');
@@ -241,7 +241,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::put('user/changepass/{id}', [UserController::class, 'changePassword'])->name('user.password');
 	Route::get('user/genpass', [UserController::class, 'generatePassword']);
 	Route::post('user/deletebyselection', [UserController::class, 'deleteBySelection']);
-	Route::resource('user','UserController');
+	Route::resource('user',UserController::class);
 
 	Route::get('setting/general_setting', [SettingController::class, 'generalSetting'])->name('setting.general');
 	Route::post('setting/general_setting_store', [SettingController::class, 'generalSettingStore'])->name('setting.generalStore');
@@ -266,39 +266,39 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('expense_categories/gencode', [ExpenseCategoryController::class, 'generateCode']);
 	Route::post('expense_categories/import', [ExpenseCategoryController::class, 'import'])->name('expense_category.import');
 	Route::post('expense_categories/deletebyselection', [ExpenseCategoryController::class, 'deleteBySelection']);
-	Route::resource('expense_categories', 'ExpenseCategoryController');
+	Route::resource('expense_categories', ExpenseCategoryController::class);
 
 	Route::post('expenses/deletebyselection', [ExpenseController::class, 'deleteBySelection']);
-	Route::resource('expenses', 'ExpenseController');
+	Route::resource('expenses', ExpenseController::class);
 
 	Route::get('gift_cards/gencode', [GiftCardController::class, 'generateCode']);
 	Route::post('gift_cards/recharge/{id}', [GiftCardController::class, 'recharge'])->name('gift_cards.recharge');
 	Route::post('gift_cards/deletebyselection', [GiftCardController::class, 'deleteBySelection']);
-	Route::resource('gift_cards', 'GiftCardController');
+	Route::resource('gift_cards', GiftCardController::class);
 
 	Route::get('coupons/gencode', [CouponController::class, 'generateCode']);
 	Route::post('coupons/deletebyselection', [CouponController::class, 'deleteBySelection']);
-	Route::resource('coupons', 'CouponController');
+	Route::resource('coupons', CouponController::class);
 	//accounting routes
 	Route::get('accounts/make-default/{id}', [AccountsController::class, 'makeDefault']);
 	Route::get('accounts/balancesheet', [AccountsController::class, 'balanceSheet'])->name('accounts.balancesheet');
 	Route::post('accounts/account-statement', [AccountsController::class, 'accountStatement'])->name('accounts.statement');
-	Route::resource('accounts', 'AccountsController');
-	Route::resource('money-transfers', 'MoneyTransferController');
+	Route::resource('accounts', AccountsController::class);
+	Route::resource('money-transfers', MoneyTransferController::class);
 	//HRM routes
 	Route::post('departments/deletebyselection', [DepartmentController::class, 'deleteBySelection']);
-	Route::resource('departments', 'DepartmentController');
+	Route::resource('departments', DepartmentController::class);
 
 	Route::post('employees/deletebyselection', [EmployeeController::class, 'deleteBySelection']);
-	Route::resource('employees', 'EmployeeController');
+	Route::resource('employees', EmployeeController::class);
 
 	Route::post('payroll/deletebyselection', [PayrollController::class, 'deleteBySelection']);
-	Route::resource('payroll', 'PayrollController');
+	Route::resource('payroll', PayrollController::class);
 
 	Route::post('attendance/deletebyselection', [AttendanceController::class, 'deleteBySelection']);
-	Route::resource('attendance', 'AttendanceController');
+	Route::resource('attendance', AttendanceController::class);
 
-	Route::resource('stock-count', 'StockCountController');
+	Route::resource('stock-count', StockCountController::class);
 	Route::post('stock-count/finalize', [StockCountController::class, 'finalize'])->name('stock-count.finalize');
 	Route::get('stock-count/stockdif/{id}', [StockCountController::class, 'stockDif']);
 	Route::get('stock-count/{id}/qty_adjustment', [StockCountController::class, 'qtyAdjustment'])->name('stock-count.adjustment');
@@ -306,7 +306,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::post('holidays/deletebyselection', [HolidayController::class, 'deleteBySelection']);
 	Route::get('approve-holiday/{id}', [HolidayController::class, 'approveHoliday'])->name('approveHoliday');
 	Route::get('holidays/my-holiday/{year}/{month}', [HolidayController::class, 'myHoliday'])->name('myHoliday');
-	Route::resource('holidays', 'HolidayController');
+	Route::resource('holidays', HolidayController::class);
 
 	Route::get('cash-register', [CashRegisterController::class, 'index'])->name('cashRegister.index');
 	Route::get('cash-register/check-availability/{warehouse_id}', [CashRegisterController::class, 'checkAvailability'])->name('cashRegister.checkAvailability');
@@ -318,7 +318,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::post('notifications/store', [NotificationController::class, 'store'])->name('notifications.store');
 	Route::get('notifications/mark-as-read', [NotificationController::class, 'markAsRead']);
 
-	Route::resource('currency', 'CurrencyController');
+	Route::resource('currency', CurrencyController::class);
 
 	Route::get('/home', [HomeController::class, 'index'])->name('home');
 	Route::get('my-transactions/{year}/{month}', [HomeController::class, 'myTransaction']);
