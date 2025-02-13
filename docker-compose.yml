@@ -33,3 +33,5 @@ services:
       - "MYSQL_DATABASE=pos"
     networks:
       - salepro_default
+    volumes:
+      - ".mysql:/var/lib/mysql"
