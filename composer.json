@@ -13,7 +13,7 @@
         "gladcodes/keygen": "^1.1.2",
         "intervention/image": "^2.7.2",
         "kwn/number-to-words": "^2.11.2",
-        "laravel/framework": "^9.52.20",
+        "laravel/framework": "^10.0",
         "laravel/legacy-factories": "^1.4.1",
         "laravel/tinker": "^2.10.1",
         "laravel/ui": "^4.6.1",
@@ -28,10 +28,10 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",
-        "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^6.4",
-        "phpunit/phpunit": "^9.6.22",
-        "spatie/laravel-ignition": "^1.7"
+        "spatie/laravel-ignition": "^2.0",
+        "mockery/mockery": "^1.6.12",
+        "nunomaduro/collision": "^7.0",
+        "phpunit/phpunit": "^10.0"
     },
     "config": {
         "optimize-autoloader": true,
@@ -55,7 +55,7 @@
             "Tests\\": "tests/"
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true,
     "scripts": {
         "post-autoload-dump": [
