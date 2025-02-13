@@ -168,7 +168,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::get('quotations/{id}/create_purchase', [QuotationController::class, 'createPurchase'])->name('quotation.create_purchase');
 	Route::post('quotations/sendmail', [QuotationController::class, 'sendMail'])->name('quotation.sendmail');
 	Route::post('quotations/deletebyselection', [QuotationController::class, 'deleteBySelection']);
-	Route::resource('quotations', 'QuotationController');
+	Route::resource('quotations', QuotationController::class);
 
 	Route::post('purchases/purchase-data', [PurchaseController::class, 'purchaseData'])->name('purchases.data');
 	Route::get('purchases/product_purchase/{id}',[PurchaseController::class, 'productPurchaseData']);
