@@ -15,12 +15,12 @@
         "gladcodes/keygen": "^1.1.2",
         "intervention/image": "^2.7.2",
         "kwn/number-to-words": "^1.13",
-        "laravel/framework": "^7.0",
-        "laravel/tinker": "^2.0",
+        "laravel/framework": "^7.30.7",
+        "laravel/tinker": "^2.10.1",
         "laravel/ui": "2.0",
         "laravelcollective/html": "^6.4.1",
-        "maatwebsite/excel": "^3.1.19",
-        "milon/barcode": "^7",
+        "maatwebsite/excel": "^3.1.62",
+        "milon/barcode": "^7.0.1",
         "rawilk/laravel-printing": "^1.3",
         "spatie/laravel-permission": "^3.18",
         "srmklive/paypal": "^3.0.32",
@@ -28,11 +28,11 @@
         "twilio/sdk": "^6.44.4"
     },
     "require-dev": {
-        "facade/ignition": "^2.0",
+        "facade/ignition": "^2.17.7",
         "fzaninotto/faker": "^1.9.2",
         "mockery/mockery": "^1.6.12",
-        "nunomaduro/collision": "^4.1",
-        "phpunit/phpunit": "^8.5"
+        "nunomaduro/collision": "^4.3",
+        "phpunit/phpunit": "^8.5.41"
     },
     "config": {
         "optimize-autoloader": true,
