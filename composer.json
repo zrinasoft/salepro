@@ -28,11 +28,11 @@
         "twilio/sdk": "^8.3.14"
     },
     "require-dev": {
-        "spatie/laravel-ignition": "^1.7",
-        "fzaninotto/faker": "^1.9.0",
-        "mockery/mockery": "^1.6.12",
+        "fakerphp/faker": "^1.24",
+        "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^6.4",
-        "phpunit/phpunit": "^9.6.22"
+        "phpunit/phpunit": "^9.6.22",
+        "spatie/laravel-ignition": "^1.7"
     },
     "config": {
         "optimize-autoloader": true,
