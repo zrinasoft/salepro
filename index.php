@@ -50,7 +50,7 @@ $app = require_once __DIR__.'/bootstrap/app.php';
 */
 $install = is_dir('install');
 
-if ($install == true) {
+if (false) {
     header("location:install/index.php");
 }
 else {
