@@ -11,6 +11,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // $this->call(UsersTableSeeder::class);
+        // Path to your SQL file
+        $sqlPath = database_path('source/dummy/saleprodownload.sql');
+
+        // Read and execute SQL file
+        if (File::exists($sqlPath)) {
+            $sql = File::get($sqlPath);
+            DB::unprepared($sql);
+            $this->command->info('Database seeded successfully from SQL file.');
+        } else {
+            $this->command->error('SQL file not found.');
+        }
     }
 }

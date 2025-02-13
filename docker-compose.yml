@@ -8,11 +8,11 @@ services:
       context: "./docker"
       dockerfile: Dockerfile
     container_name: app_container
-    tty: true
     volumes:
       - ./:/var/www/html
     networks:
       - salepro_default
+    command: sh -c "chown -R www-data:www-data storage bootstrap/cache && php-fpm"
 
   nginx:
     image: nginx
