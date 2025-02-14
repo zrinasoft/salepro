@@ -2,31 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Customer;
-use App\CustomerGroup;
-use App\Supplier;
-use App\Warehouse;
-use App\Biller;
-use App\Product;
-use App\Unit;
-use App\Tax;
-use App\Quotation;
-use App\Delivery;
-use App\PosSetting;
-use App\ProductQuotation;
-use App\Product_Warehouse;
-use App\ProductVariant;
-use App\ProductBatch;
-use App\Variant;
-use DB;
-use NumberToWords\NumberToWords;
-use Auth;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 use App\Mail\UserNotification;
+use App\Models\Biller;
+use App\Models\Customer;
+use App\Models\CustomerGroup;
+use App\Models\PosSetting;
+use App\Models\Product;
+use App\Models\ProductBatch;
+use App\Models\ProductQuotation;
+use App\Models\ProductVariant;
+use App\Models\Quotation;
+use App\Models\Supplier;
+use App\Models\Tax;
+use App\Models\Unit;
+use App\Models\Variant;
+use App\Models\Warehouse;
+use Auth;
+use DB;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use Spatie\Permission\Models\Role;
 
 class QuotationController extends Controller
 {
@@ -39,7 +35,7 @@ class QuotationController extends Controller
                 $all_permission[] = $permission->name;
             if(empty($all_permission))
                 $all_permission[] = 'dummy text';
-            
+
             if(Auth::user()->role_id > 2 && config('staff_access') == 'own')
                 $lims_quotation_all = Quotation::with('biller', 'customer', 'supplier', 'user')->orderBy('id', 'desc')->where('user_id', Auth::id())->get();
             else
@@ -160,7 +156,7 @@ class QuotationController extends Controller
             }
             catch(\Exception $e){
                 $message = 'Quotation created successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-            } 
+            }
         }
         return redirect('quotations')->with('message', $message);
     }
@@ -215,7 +211,7 @@ class QuotationController extends Controller
         }
         else
             $message = 'Customer doesnt have email!';
-        
+
         return redirect()->back()->with('message', $message);
     }
 
@@ -245,7 +241,7 @@ class QuotationController extends Controller
         ->select('product_warehouse.*')
         ->get();
 
-        foreach ($lims_product_warehouse_data as $product_warehouse) 
+        foreach ($lims_product_warehouse_data as $product_warehouse)
         {
             $product_qty[] = $product_warehouse->qty;
             $product_price[] = $product_warehouse->price;
@@ -278,7 +274,7 @@ class QuotationController extends Controller
         config()->set('database.connections.mysql.strict', true);
         \DB::reconnect();
 
-        foreach ($lims_product_with_batch_warehouse_data as $product_warehouse) 
+        foreach ($lims_product_with_batch_warehouse_data as $product_warehouse)
         {
             $product_qty[] = $product_warehouse->qty;
             $product_price[] = $product_warehouse->price;
@@ -315,7 +311,7 @@ class QuotationController extends Controller
         }
         //retrieve product data of digital and combo
         $lims_product_data = Product::whereNotIn('type', ['standard'])->where('is_active', true)->get();
-        foreach ($lims_product_data as $product) 
+        foreach ($lims_product_data as $product)
         {
             $product_qty[] = $product->qty;
             $lims_product_data = $product->id;
@@ -353,7 +349,7 @@ class QuotationController extends Controller
         }
         else
             $product[] = $lims_product_data->price;
-        
+
         if($lims_product_data->tax_id) {
             $lims_tax_data = Tax::find($lims_product_data->tax_id);
             $product[] = $lims_tax_data->rate;
@@ -383,7 +379,7 @@ class QuotationController extends Controller
                     $unit_operation_value[] = $unit->operation_value;
                 }
             }
-            
+
             $product[] = implode(",",$unit_name) . ',';
             $product[] = implode(",",$unit_operator) . ',';
             $product[] = implode(",",$unit_operation_value) . ',';
@@ -580,7 +576,7 @@ class QuotationController extends Controller
             }
             catch(\Exception $e){
                 $message = 'Quotation updated successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-            } 
+            }
         }
         return redirect('quotations')->with('message', $message);
     }

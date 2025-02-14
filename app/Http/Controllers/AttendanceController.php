@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Employee;
-use App\HrmSetting;
-use App\Attendance;
+use App\Models\Attendance;
+use App\Models\Employee;
+use App\Models\HrmSetting;
 use Auth;
 use DB;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 
 class AttendanceController extends Controller
 {
@@ -30,13 +29,13 @@ class AttendanceController extends Controller
             return redirect()->back()->with('not_permitted', 'Sorry! You are not allowed to access this module');
     }
 
-    
+
     public function create()
     {
         //
     }
 
-    
+
     public function store(Request $request)
     {
         $data = $request->all();
@@ -61,19 +60,19 @@ class AttendanceController extends Controller
         //return date('h:i:s a', strtotime($data['from_time']));
     }
 
-    
+
     public function show($id)
     {
         //
     }
 
-    
+
     public function edit($id)
     {
         //
     }
 
-    
+
     public function update(Request $request, $id)
     {
         //
@@ -88,7 +87,7 @@ class AttendanceController extends Controller
         }
         return 'Attendance deleted successfully!';
     }
-    
+
     public function destroy($id)
     {
         $lims_attendance_data = Attendance::find($id);

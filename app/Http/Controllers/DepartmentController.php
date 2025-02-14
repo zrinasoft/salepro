@@ -2,19 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Department;
 use Illuminate\Http\Request;
-use App\Department;
 use Illuminate\Validation\Rule;
 
 class DepartmentController extends Controller
 {
-    
+
     public function index()
     {
         $lims_department_all = Department::where('is_active', true)->get();
         return view('department.index', compact('lims_department_all'));
     }
-    
+
     public function store(Request $request)
     {
         $this->validate($request, [
@@ -31,7 +31,7 @@ class DepartmentController extends Controller
         Department::create($data);
         return redirect('departments')->with('message', 'Department created successfully');
     }
-    
+
     public function update(Request $request, $id)
     {
         $this->validate($request,[
@@ -42,7 +42,7 @@ class DepartmentController extends Controller
                 }),
             ],
         ]);
-        
+
         $data = $request->all();
         $lims_department_data = Department::find($data['department_id']);
         $lims_department_data->update($data);

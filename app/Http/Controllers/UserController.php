@@ -2,21 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\User;
-use App\Roles;
-use App\Biller;
-use App\Warehouse;
-use App\CustomerGroup;
-use App\Customer;
+use App\Mail\UserNotification;
+use App\Models\Biller;
+use App\Models\Customer;
+use App\Models\CustomerGroup;
+use App\Models\Roles;
+use App\Models\User;
+use App\Models\Warehouse;
 use Auth;
 use Hash;
-use Keygen;
-use Illuminate\Validation\Rule;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use App\Mail\UserNotification;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
+use Keygen;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -72,7 +71,7 @@ class UserController extends Controller
                 }),
             ],
         ]);
-        
+
         if($request->role_id == 5) {
             $this->validate($request, [
                 'phone_number' => [
@@ -107,7 +106,7 @@ class UserController extends Controller
             $data['is_active'] = true;
             Customer::create($data);
         }
-        return redirect('user')->with('message1', $message); 
+        return redirect('user')->with('message1', $message);
     }
 
     public function edit($id)
@@ -209,7 +208,7 @@ class UserController extends Controller
     {
         if(!env('USER_VERIFIED'))
             return redirect()->back()->with('not_permitted', 'This feature is disable for demo!');
-        
+
         $lims_user_data = User::find($id);
         $lims_user_data->is_deleted = true;
         $lims_user_data->is_active = false;

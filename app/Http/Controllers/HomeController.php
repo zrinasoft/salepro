@@ -2,23 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Sale;
-use App\Returns;
-use App\ReturnPurchase;
-use App\ProductPurchase;
-use App\Purchase;
-use App\Expense;
-use App\Payroll;
-use App\Quotation;
-use App\Payment;
-use App\Account;
-use App\Product_Sale;
-use App\Customer;
-use DB;
+use App\Models\Customer;
+use App\Models\Expense;
+use App\Models\Payment;
+use App\Models\Payroll;
+use App\Models\Product_Sale;
+use App\Models\ProductPurchase;
+use App\Models\Purchase;
+use App\Models\Quotation;
+use App\Models\ReturnPurchase;
+use App\Models\Returns;
+use App\Models\Sale;
 use Auth;
+use DB;
 use Printing;
-use Rawilk\Printing\Contracts\Printer;
 
 /*use vendor\autoload;
 use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
@@ -205,7 +202,7 @@ class HomeController extends Controller
                 $payroll_amount = Payroll::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('amount');
             }
             $sent_amount = $sent_amount + $return_amount + $expense_amount + $payroll_amount;
-            
+
             $payment_recieved[] = number_format((float)($recieved_amount + $purchase_return_amount), 2, '.', '');
             $payment_sent[] = number_format((float)$sent_amount, 2, '.', '');
             $month[] = date("F", strtotime($start_date));
@@ -319,7 +316,7 @@ class HomeController extends Controller
 
                 $product_cost += $purchased_amount;
             }
-            
+
             $revenue = Sale::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $return = Returns::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
             $purchase_return = ReturnPurchase::whereDate('created_at', '>=' , $start_date)->whereDate('created_at', '<=' , $end_date)->sum('grand_total');
@@ -332,7 +329,7 @@ class HomeController extends Controller
             $data[2] = $profit;
             $data[3] = $purchase_return;
         }
-        
+
         return $data;
     }
 

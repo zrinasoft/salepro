@@ -2,21 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Account;
-use App\Employee;
-use App\Payroll;
+use App\Mail\UserNotification;
+use App\Models\Account;
+use App\Models\Employee;
+use App\Models\Payroll;
 use Auth;
 use DB;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use App\Mail\UserNotification;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Spatie\Permission\Models\Role;
 
 
 class PayrollController extends Controller
 {
-    
+
     public function index()
     {
         $role = Role::find(Auth::user()->role_id);

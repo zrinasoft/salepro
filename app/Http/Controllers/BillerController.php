@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\UserNotification;
+use App\Models\Biller;
+use Auth;
 use Illuminate\Http\Request;
-use App\Biller;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Intervention\Image\Facades\Image;
-use App\Mail\UserNotification;
-use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Auth;
 
 class BillerController extends Controller
 {
@@ -70,7 +69,7 @@ class BillerController extends Controller
                 })->save('public/images/biller/' . $imageName.'-resize.'.$ext);*/
             $imageName = $imageName . '.' . $ext;
             $image->move('public/images/biller', $imageName);
-            
+
             $lims_biller_data['image'] = $imageName;
         }
         Biller::create($lims_biller_data);
@@ -83,7 +82,7 @@ class BillerController extends Controller
         }
         catch(\Exception $e){
             $message = 'Data inserted successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-        }  
+        }
         return redirect('biller')->with('message', $message);
     }
 
@@ -188,7 +187,7 @@ class BillerController extends Controller
             }
         }
         return redirect('biller')->with('message', $message);
-        
+
     }
 
     public function deleteBySelection(Request $request)

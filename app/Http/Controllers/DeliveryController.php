@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Customer;
-use App\Sale;
-use App\Product_Sale;
-use App\Product;
-use App\ProductVariant;
-use App\Delivery;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use DB;
-use Auth;
 use App\Mail\UserNotification;
+use App\Models\Customer;
+use App\Models\Delivery;
+use App\Models\Product;
+use App\Models\Product_Sale;
+use App\Models\ProductVariant;
+use App\Models\Sale;
+use Auth;
+use DB;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Spatie\Permission\Models\Role;
 
 class DeliveryController extends Controller
 {
@@ -56,7 +55,7 @@ class DeliveryController extends Controller
     		$delivery_data[] = $customer_sale[0]->name;
     		$delivery_data[] = $customer_sale[0]->address.' '.$customer_sale[0]->city.' '.$customer_sale[0]->country;
     		$delivery_data[] = '';
-    	}        
+    	}
     	return $delivery_data;
     }
 
@@ -99,7 +98,7 @@ class DeliveryController extends Controller
             }
             catch(\Exception $e){
                 $message = 'Delivery created successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-            }  
+            }
         }
         return redirect('delivery')->with('message', $message);
     }
@@ -179,7 +178,7 @@ class DeliveryController extends Controller
         }
         else
             $message = 'Customer does not have email!';
-        
+
         return redirect()->back()->with('message', $message);
     }
 
@@ -231,7 +230,7 @@ class DeliveryController extends Controller
             }
             catch(\Exception $e){
                 $message = 'Delivery updated successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-            }   
+            }
         }
     	return redirect('delivery')->with('message', $message);
     }

@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\MoneyTransfer;
-use App\Account;
+use App\Models\Account;
+use App\Models\MoneyTransfer;
+use Auth;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Auth;
 
 class MoneyTransferController extends Controller
 {

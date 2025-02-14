@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ExpenseCategory;
 use Illuminate\Http\Request;
-use App\ExpenseCategory;
-use Keygen;
 use Illuminate\Validation\Rule;
+use Keygen;
 
 class ExpenseCategoryController extends Controller
 {

@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\CashRegister;
-use App\Sale;
-use App\Payment;
-use App\Returns;
-use App\Expense;
+use App\Models\CashRegister;
+use App\Models\Expense;
+use App\Models\Payment;
+use App\Models\Returns;
+use App\Models\Sale;
 use Auth;
+use Illuminate\Http\Request;
 
 class CashRegisterController extends Controller
 {
