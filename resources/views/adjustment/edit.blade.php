@@ -10,7 +10,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => ['qty_adjustment.update', $lims_adjustment_data->id], 'method' => 'put', 'files' => true, 'id' => 'adjustment-form']) !!}
+                        {!! App\HtmlForm\Form::open(['route' => ['qty_adjustment.update', $lims_adjustment_data->id], 'method' => 'put', 'files' => true, 'id' => 'adjustment-form']) !!}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -64,7 +64,7 @@
                                                 <tbody>
                                                 	@foreach($lims_product_adjustment_data as $product_adjustment_data)
                                                 	<tr>
-                                                	<?php 
+                                                	<?php
                                                 	   $product = DB::table('products')->find($product_adjustment_data->product_id);
                                                        if($product_adjustment_data->variant_id) {
                                                             $product_variant = \App\ProductVariant::select('id', 'item_code')->FindExactProduct($product_adjustment_data->product_id, $product_adjustment_data->variant_id)->first();
@@ -125,12 +125,12 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
         </div>
-    </div>   
+    </div>
 </section>
 <script type="text/javascript">
     $("ul#product").siblings('a').attr('aria-expanded','true');
@@ -294,7 +294,7 @@ for(rowindex  =0; rowindex <= rownumber; rowindex++){
                     $('.selectpicker').selectpicker('refresh');
                     rowindex = newRow.index();
                     calculateTotal();
-                }  
+                }
             }
         });
     }

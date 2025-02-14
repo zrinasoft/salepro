@@ -1,6 +1,6 @@
 @extends('layout.main') @section('content')
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -12,7 +12,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => ['transfers.update', $lims_transfer_data->id], 'method' => 'put', 'files' => true, 'id' => 'transfer-form']) !!}
+                        {!! App\HtmlForm\Form::open(['route' => ['transfers.update', $lims_transfer_data->id], 'method' => 'put', 'files' => true, 'id' => 'transfer-form']) !!}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -34,7 +34,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">  
+                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>{{trans('file.From Warehouse')}} *</label>
@@ -69,7 +69,7 @@
                                 </div>
                                 <div class="row mt-4">
                                     <div class="col-md-12">
-                                        
+
                                         <h5>{{trans('file.Order Table')}} *</h5>
                                         <div class="table-responsive mt-3">
                                             <table id="myTable" class="table table-hover order-list">
@@ -86,14 +86,14 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <?php 
+                                                    <?php
                                                     $temp_unit_name = [];
                                                     $temp_unit_operator = [];
                                                     $temp_unit_operation_value = [];
                                                     ?>
                                                     @foreach($lims_product_transfer_data as $product_transfer)
                                                     <tr>
-                                                    <?php 
+                                                    <?php
                                                         $product_data = DB::table('products')->find($product_transfer->product_id);
 
                                                         if($product_transfer->variant_id) {
@@ -129,16 +129,16 @@
                                                             $product_cost = $product_transfer->net_unit_cost / $unit_operation_value[0];
                                                         }
                                                         else{
-                                                           $product_cost = ($product_transfer->total / $product_transfer->qty) / $unit_operation_value[0]; 
+                                                           $product_cost = ($product_transfer->total / $product_transfer->qty) / $unit_operation_value[0];
                                                         }
-                                                        
+
 
                                                         $temp_unit_name = $unit_name = implode(",",$unit_name) . ',';
 
                                                         $temp_unit_operator = $unit_operator = implode(",",$unit_operator) .',';
 
                                                         $temp_unit_operation_value = $unit_operation_value =  implode(",",$unit_operation_value) . ',';
-                                                        $product_batch_data = \App\ProductBatch::select('batch_no')->find($product_transfer->product_batch_id); 
+                                                        $product_batch_data = \App\ProductBatch::select('batch_no')->find($product_transfer->product_batch_id);
                                                     ?>
                                                         <td>{{$product_data->name}} <button type="button" class="edit-product btn btn-link" data-toggle="modal" data-target="#editModal"> <i class="dripicons-document-edit"></i></button> </td>
                                                         <td>{{$product_data->code}}</td>
@@ -231,7 +231,7 @@
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label>{{trans('file.Attach Document')}}</label>
-                                            <i class="dripicons-question" data-toggle="tooltip" title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i> 
+                                            <i class="dripicons-question" data-toggle="tooltip" title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i>
                                             <input type="file" name="document" class="form-control" />
                                             @if($errors->has('extension'))
                                                 <span>
@@ -254,7 +254,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
@@ -304,7 +304,7 @@
             </div>
         </div>
     </div>
-    
+
 </section>
 <script type="text/javascript">
     $("ul#transfer").siblings('a').attr('aria-expanded','true');
@@ -563,7 +563,7 @@ function productSearch(data){
                 unit_operator.splice(rowindex, 0, data[7]);
                 unit_operation_value.splice(rowindex, 0, data[8]);
                 checkQuantity(1, true);
-            }  
+            }
         }
     });
 }

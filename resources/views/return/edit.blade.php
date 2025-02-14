@@ -1,6 +1,6 @@
 @extends('layout.main') @section('content')
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -12,7 +12,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => ['return-sale.update', $lims_return_data->id], 'method' => 'put', 'files' => true, 'id' => 'payment-form']) !!}
+                        {!! App\HtmlForm\Form::open(['route' => ['return-sale.update', $lims_return_data->id], 'method' => 'put', 'files' => true, 'id' => 'payment-form']) !!}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -86,14 +86,14 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <?php 
+                                                    <?php
                                                     $temp_unit_name = [];
                                                     $temp_unit_operator = [];
                                                     $temp_unit_operation_value = [];
                                                     ?>
                                                     @foreach($lims_product_return_data as $product_return)
                                                     <tr>
-                                                    <?php 
+                                                    <?php
                                                         $product_data = DB::table('products')->find($product_return->product_id);
                                                         if($product_return->variant_id) {
                                                             $product_variant_data = \App\ProductVariant::select('id', 'item_code')->FindExactProduct($product_data->id, $product_return->variant_id)->first();
@@ -134,17 +134,17 @@
                                                             elseif($unit_operator[0] == '/'){
                                                                 $product_price = $product_price * $unit_operation_value[0];
                                                             }
-                                                            
+
                                                         }
                                                         else {
                                                             $unit_name[] = 'n/a'. ',';
                                                             $unit_operator[] = 'n/a'. ',';
-                                                            $unit_operation_value[] = 'n/a'. ',';       
+                                                            $unit_operation_value[] = 'n/a'. ',';
                                                         }
                                                         $temp_unit_name = $unit_name = implode(",",$unit_name) . ',';
                                                         $temp_unit_operator = $unit_operator = implode(",",$unit_operator) .',';
                                                         $temp_unit_operation_value = $unit_operation_value =  implode(",",$unit_operation_value) . ',';
-                                                        $product_batch_data = \App\ProductBatch::select('batch_no')->find($product_return->product_batch_id); 
+                                                        $product_batch_data = \App\ProductBatch::select('batch_no')->find($product_return->product_batch_id);
                                                     ?>
                                                         <td>{{$product_data->name}} <button type="button" class="edit-product btn btn-link" data-toggle="modal" data-target="#editModal"> <i class="dripicons-document-edit"></i></button> </td>
                                                         <td>{{$product_data->code}}</td>
@@ -249,7 +249,7 @@
                                 	<div class="col-md-4">
                                         <div class="form-group">
                                             <label>{{trans('file.Attach Document')}}</label>
-                                            <i class="dripicons-question" data-toggle="tooltip" title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i> 
+                                            <i class="dripicons-question" data-toggle="tooltip" title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i>
                                             <input type="file" name="document" class="form-control" />
                                             @if($errors->has('extension'))
                                                 <span>
@@ -278,7 +278,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
@@ -352,7 +352,7 @@
     <div id="cash-register-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
         <div role="document" class="modal-dialog">
           <div class="modal-content">
-            {!! Form::open(['route' => 'cashRegister.store', 'method' => 'post']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'cashRegister.store', 'method' => 'post']) !!}
             <div class="modal-header">
               <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Cash Register')}}</h5>
               <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -377,7 +377,7 @@
                   </div>
                 </div>
             </div>
-            {{ Form::close() }}
+            {{ App\HtmlForm\Form::close() }}
           </div>
         </div>
     </div>

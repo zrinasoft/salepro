@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 <section>
 	<div class="container-fluid">
-		<div class="card"> 
-			<div class="card-body"> 
-				{{ Form::open(['route' => ['report.monthlyPurchaseByWarehouse', $year], 'method' => 'post', 'id' => 'report-form']) }}
+		<div class="card">
+			<div class="card-body">
+				{{ App\HtmlForm\Form::open(['route' => ['report.monthlyPurchaseByWarehouse', $year], 'method' => 'post', 'id' => 'report-form']) }}
 				<input type="hidden" name="warehouse_id_hidden" value="{{$warehouse_id}}">
 				<h4 class="text-center">{{trans('file.Monthly Purchase Report')}} &nbsp;&nbsp;
 				<select class="selectpicker" id="warehouse_id" name="warehouse_id">
@@ -72,7 +72,7 @@
 				</div>
 			</div>
 		</div>
-	</div>	
+	</div>
 </section>
 
 <script type="text/javascript">

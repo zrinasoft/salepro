@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 <section>
     <div class="container-fluid">
@@ -37,9 +37,9 @@
                         	<button type="button" class="btn btn-sm btn-success btn-approve" title="{{trans('file.Approve')}}" data-id="{{$holiday->id}}"><i class="fa fa-check"></i></button>
                         	@endif
                         	<button type="button" class="btn btn-sm btn-primary btn-edit" title="{{trans('file.edit')}}" data-id="{{$holiday->id}}" data-from="{{date($general_setting->date_format, strtotime($holiday->from_date))}}" data-to="{{date($general_setting->date_format, strtotime($holiday->to_date))}}" data-note="{{$holiday->note}}" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i></button>
-                            {{ Form::open(['route' => ['holidays.destroy', $holiday->id], 'method' => 'DELETE'] ) }}
+                            {{ App\HtmlForm\Form::open(['route' => ['holidays.destroy', $holiday->id], 'method' => 'DELETE'] ) }}
                             <button type="submit" class="btn btn-sm btn-danger" onclick="return confirmDelete()" title="{{trans('file.delete')}}"><i class="dripicons-trash"></i></button>
-                            {{ Form::close() }}
+                            {{ App\HtmlForm\Form::close() }}
                         </div>
                     </td>
                 </tr>
@@ -58,7 +58,7 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => 'holidays.store', 'method' => 'post']) !!}
+                {!! App\HtmlForm\Form::open(['route' => 'holidays.store', 'method' => 'post']) !!}
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.From')}} *</label>
@@ -76,7 +76,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -91,7 +91,7 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => ['holidays.update', 1], 'method' => 'put']) !!}
+                {!! App\HtmlForm\Form::open(['route' => ['holidays.update', 1], 'method' => 'put']) !!}
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.From')}} *</label>
@@ -110,7 +110,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -137,7 +137,7 @@
 
     var holiday_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
 	var date = $('.date');
     date.datepicker({
      format: "dd-mm-yyyy",
@@ -157,8 +157,8 @@
         $("input[name='id']").val($(this).data('id'));
         $("input[name='from_date']").val($(this).data('from'));
         $("input[name='to_date']").val($(this).data('to'));
-        $("textarea[name='note']").val($(this).data('note'));        
-    });    
+        $("textarea[name='note']").val($(this).data('note'));
+    });
 
     $('#holiday-table').DataTable( {
         "order": [],

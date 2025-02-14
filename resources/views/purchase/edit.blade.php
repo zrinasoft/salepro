@@ -1,6 +1,6 @@
 @extends('layout.main') @section('content')
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -12,7 +12,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => ['purchases.update', $lims_purchase_data->id], 'method' => 'put', 'files' => true, 'id' => 'purchase-form']) !!}
+                        {!! App\HtmlForm\Form::open(['route' => ['purchases.update', $lims_purchase_data->id], 'method' => 'put', 'files' => true, 'id' => 'purchase-form']) !!}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -98,14 +98,14 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <?php 
+                                                    <?php
                                                     $temp_unit_name = [];
                                                     $temp_unit_operator = [];
                                                     $temp_unit_operation_value = [];
                                                     ?>
                                                     @foreach($lims_product_purchase_data as $product_purchase)
                                                     <tr>
-                                                    <?php 
+                                                    <?php
                                                         $product_data = DB::table('products')->find($product_purchase->product_id);
                                                         if($product_purchase->variant_id) {
                                                             $product_variant_data = \App\ProductVariant::FindExactProduct($product_data->id, $product_purchase->variant_id)->select('item_code')->first();
@@ -138,7 +138,7 @@
                                                         else{
                                                             $product_cost = (($product_purchase->total + ($product_purchase->discount / $product_purchase->qty)) / $product_purchase->qty) / $unit_operation_value[0];
                                                         }
-                                                        
+
 
                                                         $temp_unit_name = $unit_name = implode(",",$unit_name) . ',';
 
@@ -287,7 +287,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
@@ -432,7 +432,7 @@ $('#subtotal').text(parseFloat($('input[name="total_cost"]').val()).toFixed(2));
 $('#order_tax').text(parseFloat($('input[name="order_tax"]').val()).toFixed(2));
 if($('select[name="status"]').val() == 2){
     $(".recieved-product-qty").removeClass("d-none");
-    
+
 }
 if(!$('input[name="order_discount"]').val())
     $('input[name="order_discount"]').val('0.00');
@@ -480,7 +480,7 @@ var lims_product_code = [
     @endforeach
         <?php
         echo  '"'.implode('","', $productArray).'"';
-        ?> 
+        ?>
 ];
 
     var lims_productcodeSearch = $('#lims_productcodeSearch');

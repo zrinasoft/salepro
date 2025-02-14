@@ -9,10 +9,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('unit_name') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -27,7 +27,7 @@
                     <th class="not-exported"></th>
                     <th>{{trans('file.Code')}}</th>
                     <th>{{trans('file.name')}}</th>
-                    <th>{{trans('file.Base Unit')}}</th>                 
+                    <th>{{trans('file.Base Unit')}}</th>
                     <th>{{trans('file.Operator')}}</th>
                     <th>{{trans('file.Operation Value')}}</th>
                     <th class="not-exported">{{trans('file.action')}}</th>
@@ -67,11 +67,11 @@
                                 </button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['unit.destroy', $unit->id], 'method' => 'DELETE'] ) }}
+                                {{ App\HtmlForm\Form::open(['route' => ['unit.destroy', $unit->id], 'method' => 'DELETE'] ) }}
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                {{ App\HtmlForm\Form::close() }}
                             </ul>
                         </div>
                     </td>
@@ -86,7 +86,7 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
         <div class="modal-content">
-            {!! Form::open(['route' => 'unit.store', 'method' => 'post']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'unit.store', 'method' => 'post']) !!}
             <div class="modal-header">
                 <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Unit')}}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -122,7 +122,7 @@
                     <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </form>
         </div>
-        {{ Form::close() }}
+        {{ App\HtmlForm\Form::close() }}
     </div>
 </div>
 </div>
@@ -130,7 +130,7 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! Form::open(['route' => ['unit.update',1], 'method' => 'put']) !!}
+        {!! App\HtmlForm\Form::open(['route' => ['unit.update',1], 'method' => 'put']) !!}
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Update Unit')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -167,7 +167,7 @@
                 <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </form>
         </div>
-        {{ Form::close() }}
+        {{ App\HtmlForm\Form::close() }}
       </div>
     </div>
 </div>
@@ -175,7 +175,7 @@
 <div id="importUnit" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! Form::open(['route' => 'unit.import', 'method' => 'post', 'files' => true]) !!}
+        {!! App\HtmlForm\Form::open(['route' => 'unit.import', 'method' => 'post', 'files' => true]) !!}
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Import Unit')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -199,7 +199,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
-        {{ Form::close() }}
+        {{ App\HtmlForm\Form::close() }}
       </div>
     </div>
 </div>
@@ -211,7 +211,7 @@
 
     var unit_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -263,7 +263,7 @@ $(document).ready(function() {
     $( "#select_all" ).on( "change", function() {
         if ($(this).is(':checked')) {
             $("tbody input[type='checkbox']").prop('checked', true);
-        } 
+        }
         else {
             $("tbody input[type='checkbox']").prop('checked', false);
         }
@@ -292,7 +292,7 @@ $(document).ready(function() {
     $('.open-CreateUnitDialog').on('click', function() {
         $(".operator").hide();
         $(".operation_value").hide();
-        
+
     });
 
     $('#base_unit_create').on('change', function() {

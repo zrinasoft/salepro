@@ -5,10 +5,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('name') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -23,7 +23,7 @@
                     <th class="not-exported"></th>
                     <th>{{trans('file.Warehouse')}}</th>
                     <th>{{trans('file.Phone Number')}}</th>
-                    <th>{{trans('file.Email')}}</th>                 
+                    <th>{{trans('file.Email')}}</th>
                     <th>{{trans('file.Address')}}</th>
                     <th>{{trans('file.Number of Product')}}</th>
                     <th>{{trans('file.Stock Quantity')}}</th>
@@ -65,11 +65,11 @@
                                 </button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['warehouse.destroy', $warehouse->id], 'method' => 'DELETE'] ) }}
+                                {{ App\HtmlForm\Form::open(['route' => ['warehouse.destroy', $warehouse->id], 'method' => 'DELETE'] ) }}
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                {{ App\HtmlForm\Form::close() }}
                             </ul>
                         </div>
                     </td>
@@ -83,7 +83,7 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-    	{!! Form::open(['route' => 'warehouse.store', 'method' => 'post']) !!}
+    	{!! App\HtmlForm\Form::open(['route' => 'warehouse.store', 'method' => 'post']) !!}
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Warehouse')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -102,15 +102,15 @@
             <label>{{trans('file.Email')}}</label>
             <input type="email" name="email" placeholder="example@example.com" class="form-control">
           </div>
-          <div class="form-group">       
+          <div class="form-group">
             <label>{{trans('file.Address')}} *</label>
             <textarea required class="form-control" rows="3" name="address"></textarea>
-          </div>                
-          <div class="form-group">       
+          </div>
+          <div class="form-group">
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
           </div>
       </div>
-      {{ Form::close() }}
+      {{ App\HtmlForm\Form::close() }}
     </div>
   </div>
 </div>
@@ -118,7 +118,7 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-    	{!! Form::open(['route' => ['warehouse.update',1], 'method' => 'put']) !!}
+    	{!! App\HtmlForm\Form::open(['route' => ['warehouse.update',1], 'method' => 'put']) !!}
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Update Warehouse')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -138,15 +138,15 @@
             <label>{{trans('file.Email')}}</label>
             <input type="email" name="email" placeholder="example@example.com" class="form-control">
           </div>
-          <div class="form-group">       
+          <div class="form-group">
             <label>{{trans('file.Address')}} *</label>
             <textarea class="form-control" rows="3" name="address" required></textarea>
-          </div>                
-          <div class="form-group">       
+          </div>
+          <div class="form-group">
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
           </div>
       </div>
-      {{ Form::close() }}
+      {{ App\HtmlForm\Form::close() }}
     </div>
   </div>
 </div>
@@ -154,7 +154,7 @@
 <div id="importWarehouse" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-    	{!! Form::open(['route' => 'warehouse.import', 'method' => 'post', 'files' => true]) !!}
+    	{!! App\HtmlForm\Form::open(['route' => 'warehouse.import', 'method' => 'post', 'files' => true]) !!}
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Import Warehouse')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -178,7 +178,7 @@
         </div>
         <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
       </div>
-      {{ Form::close() }}
+      {{ App\HtmlForm\Form::close() }}
     </div>
   </div>
 </div>
@@ -191,7 +191,7 @@
 
     var warehouse_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -206,7 +206,7 @@
   }
 
 	$(document).ready(function() {
-        
+
 	    $(document).on('click', '.open-EditWarehouseDialog', function() {
 	        var url = "warehouse/"
 	        var id = $(this).data('id').toString();
@@ -326,7 +326,7 @@ $.ajaxSetup({
 $( "#select_all" ).on( "change", function() {
     if ($(this).is(':checked')) {
         $("tbody input[type='checkbox']").prop('checked', true);
-    } 
+    }
     else {
         $("tbody input[type='checkbox']").prop('checked', false);
     }

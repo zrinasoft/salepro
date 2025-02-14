@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -12,7 +12,7 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Expense List')}}</h3>
             </div>
-            {!! Form::open(['route' => 'expenses.index', 'method' => 'get']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'expenses.index', 'method' => 'get']) !!}
             <div class="row mb-3">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="form-group row">
@@ -32,7 +32,7 @@
                     </div>
                 </div>
             </div>
-            {!! Form::close() !!}
+            {!! App\HtmlForm\Form::close() !!}
         </div>
         @if(in_array("expenses-add", $all_permission))
             <button class="btn btn-info" data-toggle="modal" data-target="#expense-modal"><i class="dripicons-plus"></i> {{trans('file.Add Expense')}}</button>
@@ -78,11 +78,11 @@
                                 @endif
                                 @if(in_array("expenses-delete", $all_permission))
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['expenses.destroy', $expense->id], 'method' => 'DELETE'] ) }}
+                                {{ App\HtmlForm\Form::open(['route' => ['expenses.destroy', $expense->id], 'method' => 'DELETE'] ) }}
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                {{ App\HtmlForm\Form::close() }}
                                 @endif
                             </ul>
                         </div>
@@ -113,8 +113,8 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => ['expenses.update', 1], 'method' => 'put']) !!}
-                <?php 
+                {!! App\HtmlForm\Form::open(['route' => ['expenses.update', 1], 'method' => 'put']) !!}
+                <?php
                     $lims_expense_category_list = DB::table('expense_categories')->where('is_active', true)->get();
                     if(Auth::user()->role_id > 2)
                         $lims_warehouse_list = DB::table('warehouses')->where([
@@ -170,7 +170,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -185,7 +185,7 @@
     var expense_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
     var all_permission = <?php echo json_encode($all_permission) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

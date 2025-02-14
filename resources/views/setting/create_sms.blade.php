@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('not_permitted') !!}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('not_permitted') !!}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -15,7 +15,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.<strong>{{trans('file.Add mobile numbers by selecting the customers')}}</strong></small></p>
-                        {!! Form::open(['route' => 'setting.sendSms', 'method' => 'post']) !!}
+                        {!! App\HtmlForm\Form::open(['route' => 'setting.sendSms', 'method' => 'post']) !!}
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -30,11 +30,11 @@
                                         <textarea name="message" class="form-control" rows="3" required></textarea>
                                     </div>
                                     <div class="form-group">
-                                        <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> {{trans('file.Send SMS')}}</button> 
+                                        <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> {{trans('file.Send SMS')}}</button>
                                     </div>
                                 </div>
                             </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
@@ -80,7 +80,7 @@
         }
     });
 
-    function getNumber(data) { 
+    function getNumber(data) {
         mobile_no = data.substring(data.indexOf("[")+1, data.indexOf("]") );
         if( !$('#mobile').val().includes(mobile_no) ){
             if($('#mobile').val() == '')

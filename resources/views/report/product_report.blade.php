@@ -1,6 +1,6 @@
 @extends('layout.main') @section('content')
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section class="forms">
@@ -9,7 +9,7 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Product Report')}}</h3>
             </div>
-            {!! Form::open(['route' => 'report.product', 'method' => 'get']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'report.product', 'method' => 'get']) !!}
             <div class="row mb-3 product-report-filter">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="form-group row">
@@ -42,7 +42,7 @@
                     </div>
                 </div>
             </div>
-            {!! Form::close() !!}
+            {!! App\HtmlForm\Form::close() !!}
         </div>
     </div>
     <div class="table-responsive">
@@ -65,7 +65,7 @@
                     <th>{{trans('file.In Stock')}}</th>
                 </tr>
             </thead>
-            
+
             <tfoot class="tfoot active">
                 <th></th>
                 <th>{{trans('file.Total')}}</th>
@@ -108,7 +108,7 @@
       }
     });
 
-    var start_date = $(".product-report-filter input[name=start_date]").val(); 
+    var start_date = $(".product-report-filter input[name=start_date]").val();
     var end_date = $(".product-report-filter input[name=end_date]").val();
     var warehouse_id = $(".product-report-filter select[name=warehouse_id]").val();
     $('#product-report-table').DataTable( {

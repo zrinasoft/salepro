@@ -6,7 +6,7 @@
             <div class="card-header mt-2">
                 <h4 class="text-center">{{trans('file.Due Report')}}</h4>
             </div>
-            {!! Form::open(['route' => 'report.dueByDate', 'method' => 'post']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'report.dueByDate', 'method' => 'post']) !!}
             <div class="col-md-6 offset-md-3 mt-4 mb-3">
                 <div class="form-group row">
                     <label class="d-tc mt-2"><strong>{{trans('file.Choose Your Date')}}</strong> &nbsp;</label>
@@ -20,9 +20,9 @@
                             </div>
                         </div>
                     </div>
-                </div> 
+                </div>
             </div>
-            {!! Form::close() !!}
+            {!! App\HtmlForm\Form::close() !!}
         </div>
     </div>
     <div class="table-responsive mb-4">

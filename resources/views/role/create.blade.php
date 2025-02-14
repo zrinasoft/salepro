@@ -5,10 +5,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('name') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -47,11 +47,11 @@
                                     <a href="{{ route('role.permission', ['id' => $role->id]) }}" class="btn btn-link"><i class="dripicons-lock-open"></i> {{trans('file.Change Permission')}}</a>
                                 </li>
                                 @if($role->id > 2 && $role->id != 5)
-                                {{ Form::open(['route' => ['role.destroy', $role->id], 'method' => 'DELETE'] ) }}
+                                {{ App\HtmlForm\Form::open(['route' => ['role.destroy', $role->id], 'method' => 'DELETE'] ) }}
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                {{ App\HtmlForm\Form::close() }}
                                 @endif
                             </ul>
                         </div>
@@ -66,7 +66,7 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
         <div class="modal-content">
-            {!! Form::open(['route' => 'role.store', 'method' => 'post']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'role.store', 'method' => 'post']) !!}
             <div class="modal-header">
                 <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Role')}}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -87,7 +87,7 @@
                     <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             	</form>
         	</div>
-        {{ Form::close() }}
+        {{ App\HtmlForm\Form::close() }}
     	</div>
 	</div>
 </div>
@@ -95,7 +95,7 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 	<div role="document" class="modal-dialog">
 		  <div class="modal-content">
-		    {!! Form::open(['route' => ['role.update',1], 'method' => 'put']) !!}
+		    {!! App\HtmlForm\Form::open(['route' => ['role.update',1], 'method' => 'put']) !!}
 		    <div class="modal-header">
 		      <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Update Role')}}</h5>
 		      <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -115,7 +115,7 @@
 		            <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
 		        </form>
 		    </div>
-		    {{ Form::close() }}
+		    {{ App\HtmlForm\Form::close() }}
 		  </div>
 	</div>
 </div>

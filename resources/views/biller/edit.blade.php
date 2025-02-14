@@ -9,7 +9,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => ['biller.update', $lims_biller_data->id], 'method' => 'put', 'files' => true]) !!}
+                        {!! App\HtmlForm\Form::open(['route' => ['biller.update', $lims_biller_data->id], 'method' => 'put', 'files' => true]) !!}
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -28,7 +28,7 @@
                                     @endif
                                 </div>
                             </div>
-                            <div class="col-md-6">   
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label>{{trans('file.Company Name')}} *</label>
                                     <input type="text" name="company_name" value="{{$lims_biller_data->company_name}}" required class="form-control">
@@ -98,7 +98,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>

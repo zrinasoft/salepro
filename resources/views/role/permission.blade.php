@@ -1,7 +1,7 @@
 @extends('layout.main')
 @section('content')
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -11,7 +11,7 @@
                     <div class="card-header d-flex align-items-center">
                         <h4>{{trans('file.Group Permission')}}</h4>
                     </div>
-                    {!! Form::open(['route' => 'role.setPermission', 'method' => 'post']) !!}
+                    {!! App\HtmlForm\Form::open(['route' => 'role.setPermission', 'method' => 'post']) !!}
                     <div class="card-body">
                     	<input type="hidden" name="role_id" value="{{$lims_role_data->id}}" />
 						<div class="table-responsive">
@@ -1339,7 +1339,7 @@
 	                        <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
 	                    </div>
                     </div>
-                    {!! Form::close() !!}
+                    {!! App\HtmlForm\Form::close() !!}
                 </div>
             </div>
         </div>
@@ -1355,7 +1355,7 @@
 	$("#select_all").on( "change", function() {
 	    if ($(this).is(':checked')) {
 	        $("tbody input[type='checkbox']").prop('checked', true);
-	    } 
+	    }
 	    else {
 	        $("tbody input[type='checkbox']").prop('checked', false);
 	    }

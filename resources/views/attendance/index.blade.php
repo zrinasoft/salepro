@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -26,7 +26,7 @@
             </thead>
             <tbody>
                 @foreach($lims_attendance_all as $key=>$attendance)
-                @php 
+                @php
                     $employee = \App\Employee::find($attendance->employee_id);
                     $user = \App\User::find($attendance->user_id);
                 @endphp
@@ -44,9 +44,9 @@
                     <td>{{$user->name}}</td>
                     <td>
                         <div class="btn-group">
-                            {{ Form::open(['route' => ['attendance.destroy', $attendance->id], 'method' => 'DELETE'] ) }}
+                            {{ App\HtmlForm\Form::open(['route' => ['attendance.destroy', $attendance->id], 'method' => 'DELETE'] ) }}
                             <button type="submit" class="btn btn-sm btn-danger" onclick="return confirmDelete()" title="{{trans('file.delete')}}"><i class="dripicons-trash"></i></button>
-                            {{ Form::close() }}
+                            {{ App\HtmlForm\Form::close() }}
                         </div>
                     </td>
                 </tr>
@@ -65,7 +65,7 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => 'attendance.store', 'method' => 'post', 'files' => true]) !!}
+                {!! App\HtmlForm\Form::open(['route' => 'attendance.store', 'method' => 'post', 'files' => true]) !!}
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.Employee')}} *</label>
@@ -95,7 +95,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -116,13 +116,13 @@
 
     var attendance_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-    
+
 	var date = $('.date');
     date.datepicker({
      format: "dd-mm-yyyy",

@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -12,7 +12,7 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Sale List')}}</h3>
             </div>
-            {!! Form::open(['route' => 'sales.index', 'method' => 'get']) !!}
+            {!! App\HtmlForm\Form::open(['route' => 'sales.index', 'method' => 'get']) !!}
             <div class="row mb-3">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="d-flex">
@@ -49,7 +49,7 @@
                     </div>
                 </div>
             </div>
-            {!! Form::close() !!}
+            {!! App\HtmlForm\Form::close() !!}
         </div>
         @if(in_array("sales-add", $all_permission))
             <a href="{{route('sales.create')}}" class="btn btn-info"><i class="dripicons-plus"></i> {{trans('file.Add Sale')}}</a>&nbsp;
@@ -73,7 +73,7 @@
                     <th class="not-exported">{{trans('file.action')}}</th>
                 </tr>
             </thead>
-            
+
             <tfoot class="tfoot active">
                 <th></th>
                 <th>{{trans('file.Total')}}</th>
@@ -98,11 +98,11 @@
                 <div class="row">
                     <div class="col-md-3">
                         <button id="print-btn" type="button" class="btn btn-default btn-sm d-print-none"><i class="dripicons-print"></i> {{trans('file.Print')}}</button>
-                        
-                        {{ Form::open(['route' => 'sale.sendmail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
+
+                        {{ App\HtmlForm\Form::open(['route' => 'sale.sendmail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
                             <input type="hidden" name="sale_id">
                             <button class="btn btn-default btn-sm d-print-none"><i class="dripicons-mail"></i> {{trans('file.Email')}}</button>
-                        {{ Form::close() }}
+                        {{ App\HtmlForm\Form::close() }}
                     </div>
                     <div class="col-md-6">
                         <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">{{$general_setting->site_title}}</h3>
@@ -173,7 +173,7 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! Form::open(['route' => 'sale.add-payment', 'method' => 'post', 'files' => true, 'class' => 'payment-form' ]) !!}
+                {!! App\HtmlForm\Form::open(['route' => 'sale.add-payment', 'method' => 'post', 'files' => true, 'class' => 'payment-form' ]) !!}
                     <div class="row">
                         <input type="hidden" name="balance">
                         <div class="col-md-6">
@@ -206,12 +206,12 @@
                     <div class="gift-card form-group">
                         <label> {{trans('file.Gift Card')}} *</label>
                         <select id="gift_card_id" name="gift_card_id" class="selectpicker form-control" data-live-search="true" data-live-search-style="begins" title="Select Gift Card...">
-                            @php 
+                            @php
                                 $balance = [];
                                 $expired_date = [];
                             @endphp
                             @foreach($lims_gift_card_list as $gift_card)
-                            <?php 
+                            <?php
                                 $balance[$gift_card->id] = $gift_card->amount - $gift_card->expense;
                                 $expired_date[$gift_card->id] = $gift_card->expired_date;
                             ?>
@@ -250,7 +250,7 @@
                     <input type="hidden" name="sale_id">
 
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -264,7 +264,7 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! Form::open(['route' => 'sale.update-payment', 'method' => 'post', 'class' => 'payment-form' ]) !!}
+                {!! App\HtmlForm\Form::open(['route' => 'sale.update-payment', 'method' => 'post', 'class' => 'payment-form' ]) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <label>{{trans('file.Recieved Amount')}} *</label>
@@ -328,7 +328,7 @@
                     <input type="hidden" name="payment_id">
 
                     <button type="submit" class="btn btn-primary">{{trans('file.update')}}</button>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -342,7 +342,7 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! Form::open(['route' => 'delivery.store', 'method' => 'post', 'files' => true]) !!}
+                {!! App\HtmlForm\Form::open(['route' => 'delivery.store', 'method' => 'post', 'files' => true]) !!}
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.Delivery Reference')}}</label>
@@ -388,7 +388,7 @@
                 <input type="hidden" name="reference_no">
                 <input type="hidden" name="sale_id">
                 <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                {{ Form::close() }}
+                {{ App\HtmlForm\Form::close() }}
             </div>
         </div>
     </div>
@@ -404,7 +404,7 @@
     var reward_point_setting = <?php echo json_encode($lims_reward_point_setting_data) ?>;
     var sale_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -507,9 +507,9 @@
                 cols += '<td>' + paid_amount[index] + '</td>';
                 cols += '<td>' + paying_method[index] + '</td>';
                 if(paying_method[index] != 'Paypal')
-                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + payment_id[index] +'" data-clicked=false data-toggle="modal" data-target="#edit-payment"><i class="dripicons-document-edit"></i> {{trans("file.edit")}}</button></li><li class="divider"></li>{{ Form::open(['route' => 'sale.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ Form::close() }}</ul></div></td>';
+                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + payment_id[index] +'" data-clicked=false data-toggle="modal" data-target="#edit-payment"><i class="dripicons-document-edit"></i> {{trans("file.edit")}}</button></li><li class="divider"></li>{{ App\HtmlForm\Form::open(['route' => 'sale.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ App\HtmlForm\Form::close() }}</ul></div></td>';
                 else
-                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">{{ Form::open(['route' => 'sale.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ Form::close() }}</ul></div></td>';
+                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">{{ App\HtmlForm\Form::open(['route' => 'sale.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ App\HtmlForm\Form::close() }}</ul></div></td>';
 
                 newRow.append(cols);
                 newBody.append(newRow);
@@ -518,9 +518,9 @@
             $('#view-payment').modal('show');
         });
     });
-    
+
     $("table.payment-list").on("click", ".edit-btn", function(event) {
-        $(".edit-btn").attr('data-clicked', true);        
+        $(".edit-btn").attr('data-clicked', true);
         $(".card-element").hide();
         $("#edit-cheque").hide();
         $('.gift-card').hide();
@@ -568,7 +568,7 @@
         $('#view-payment').modal('hide');
     });
 
-    $('select[name="paid_by_id"]').on("change", function() {       
+    $('select[name="paid_by_id"]').on("change", function() {
         var id = $(this).val();
         $('input[name="cheque_no"]').attr('required', false);
         $('#add-payment select[name="gift_card_id"]').attr('required', false);
@@ -606,7 +606,7 @@
             }
         }
     });
-    
+
     $('#add-payment select[name="gift_card_id"]').on("change", function() {
         var id = $(this).val();
         if(expired_date[id] < current_date)
@@ -646,7 +646,7 @@
         }
     });
 
-    $('select[name="edit_paid_by_id"]').on("change", function() {        
+    $('select[name="edit_paid_by_id"]').on("change", function() {
         var id = $(this).val();
         $('input[name="edit_cheque_no"]').attr('required', false);
         $('#edit-payment select[name="gift_card_id"]').attr('required', false);
@@ -720,7 +720,7 @@
         $.get('delivery/create/'+id, function(data) {
             $('#dr').text(data[0]);
             $('#sr').text(data[1]);
-            
+
             $('select[name="status"]').val(data[2]);
             $('.selectpicker').selectpicker('refresh');
             $('input[name="delivered_by"]').val(data[3]);
@@ -742,10 +742,10 @@
         }
     }
 
-    var starting_date = $("input[name=starting_date]").val(); 
+    var starting_date = $("input[name=starting_date]").val();
     var ending_date = $("input[name=ending_date]").val();
     var warehouse_id = $("#warehouse_id").val();
-    
+
     $('#sale-table').DataTable( {
         "processing": true,
         "serverSide": true,
@@ -779,7 +779,7 @@
             {"data": "options"},
         ],
         'language': {
-            
+
             'lengthMenu': '_MENU_ {{trans("file.records per page")}}',
              "info":      '<small>{{trans("file.Showing")}} _START_ - _END_ (_TOTAL_)</small>',
             "search":  '{{trans("file.Search")}}',
@@ -1026,10 +1026,10 @@
             $(".change").text(parseFloat( $('input[name="edit_paying_amount"]').val() - $('input[name="edit_amount"]').val() ).toFixed(2));
             e.preventDefault();
         }
-        
+
         $('#edit-payment select[name="edit_paid_by_id"]').prop('disabled', false);
     });
-    
+
     if(all_permission.indexOf("sales-delete") == -1)
         $('.buttons-delete').addClass('d-none');
 

@@ -10,7 +10,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => 'qty_adjustment.store', 'method' => 'post', 'files' => true, 'id' => 'adjustment-form']) !!}
+                        {!! App\HtmlForm\Form::open(['route' => 'qty_adjustment.store', 'method' => 'post', 'files' => true, 'id' => 'adjustment-form']) !!}
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -109,12 +109,12 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
         </div>
-    </div>   
+    </div>
 </section>
 <script type="text/javascript">
     $("ul#product").siblings('a').attr('aria-expanded','true');
@@ -277,7 +277,7 @@ for(rowindex  =0; rowindex <= rownumber; rowindex++){
                     $('.selectpicker').selectpicker('refresh');
                     rowindex = newRow.index();
                     calculateTotal();
-                }  
+                }
             }
         });
     }

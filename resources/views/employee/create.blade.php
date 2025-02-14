@@ -9,7 +9,7 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => 'employees.store', 'method' => 'post', 'files' => true]) !!}
+                        {!! App\HtmlForm\Form::open(['route' => 'employees.store', 'method' => 'post', 'files' => true]) !!}
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -110,7 +110,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        {!! App\HtmlForm\Form::close() !!}
                     </div>
                 </div>
             </div>
