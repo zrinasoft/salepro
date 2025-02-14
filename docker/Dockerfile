@@ -1,4 +1,4 @@
-FROM php:8.2.0-fpm
+FROM php:8.3-fpm
 
 # Update System
 RUN apt update -y && apt upgrade -y
