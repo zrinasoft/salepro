@@ -68,11 +68,13 @@
                                 <li><button type="button" data-id="{{$gift_card->id}}" class="open-Edit_gift_card_Dialog btn btn-link" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
                                 <li><button type="button" data-id="{{$gift_card->id}}" class="recharge btn btn-link" data-toggle="modal" data-target="#rechargeModal"><i class="fa fa-money"></i> {{trans('file.Recharge')}}</button></li>
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['gift_cards.destroy', $gift_card->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('gift_cards.destroy', [$gift_card->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -134,14 +136,15 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'gift_cards.store', 'method' => 'post']) !!}
+                <form action="{{ route('gift_cards.store') }}" method="POST">
+@csrf
                 <?php
                   $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
                 ?>
                   <div class="form-group">
                       <label>{{trans('file.Card No')}} *</label>
                       <div class="input-group">
-                          {{Form::text('card_no',null,array('required' => 'required', 'class' => 'form-control'))}}
+                          <input type="text" name="card_no" required="required" class="form-control">
                           <div class="input-group-append">
                               <button type="button" class="btn btn-default genbutton">{{trans('file.Generate')}}</button>
                           </div>
@@ -178,7 +181,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -193,7 +196,9 @@
           </div>
           <div class="modal-body">
             <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-              {!! App\HtmlForm\Form::open(['route' => ['gift_cards.update', 1], 'method' => 'put']) !!}
+              <form action="{{ route('gift_cards.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
               <?php
                 $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
               ?>
@@ -201,7 +206,7 @@
                     <input type="hidden" name="gift_card_id">
                     <label>{{trans('file.Card No')}} *</label>
                     <div class="input-group">
-                        {{Form::text('card_no_edit',null,array('required' => 'required', 'class' => 'form-control'))}}
+                        <input type="text" name="card_no_edit" required="required" class="form-control">
                         <div class="input-group-append">
                             <button type="button" class="btn btn-default genbutton">{{trans('file.Generate')}}</button>
                         </div>
@@ -238,7 +243,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-              {{ App\HtmlForm\Form::close() }}
+              </form>
           </div>
       </div>
   </div>
@@ -253,7 +258,8 @@
           </div>
           <div class="modal-body">
             <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-              {!! App\HtmlForm\Form::open(['route' => ['gift_cards.recharge', 1], 'method' => 'post']) !!}
+              <form action="{{ route('gift_cards.recharge', [1]) }}" method="POST">
+@csrf
                 <div class="form-group">
                     <input type="hidden" name="gift_card_id">
                     <label>{{trans('file.Amount')}} *</label>
@@ -262,7 +268,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-              {{ App\HtmlForm\Form::close() }}
+              </form>
           </div>
       </div>
   </div>

@@ -12,7 +12,8 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! App\HtmlForm\Form::open(['route' => 'quotations.store', 'method' => 'post', 'files' => true, 'id' => 'quotation-form']) !!}
+                        <form action="{{ route('quotations.store') }}" method="POST" id="quotation-form" enctype="multipart/form-data">
+@csrf
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -194,7 +195,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>

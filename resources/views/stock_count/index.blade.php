@@ -116,7 +116,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'stock-count.store', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('stock-count.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Count Stock')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -160,7 +161,7 @@
               <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </div>
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -168,7 +169,8 @@
 <div id="finalizeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-        {{ App\HtmlForm\Form::open(['route' => 'stock-count.finalize', 'method' => 'POST', 'files' => true] ) }}
+        <form action="{{ route('stock-count.finalize') }}" method="POST" enctype="multipart/form-data">
+@csrf
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Finalize Stock Count')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -188,7 +190,7 @@
                 <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
               </div>
         </div>
-      {{ App\HtmlForm\Form::close() }}
+      </form>
     </div>
   </div>
 </div>

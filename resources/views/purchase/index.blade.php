@@ -12,7 +12,7 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Purchase List')}}</h3>
             </div>
-            {!! App\HtmlForm\Form::open(['route' => 'purchases.index', 'method' => 'get']) !!}
+            <form action="{{ route('purchases.index') }}" method="GET">
             <div class="row mb-3">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="form-group row">
@@ -49,7 +49,7 @@
                     </div>
                 </div>
             </div>
-            {!! App\HtmlForm\Form::close() !!}
+            </form>
         </div>
         @if(in_array("purchases-add", $all_permission))
             <a href="{{route('purchases.create')}}" class="btn btn-info"><i class="dripicons-plus"></i> {{trans('file.Add Purchase')}}</a>&nbsp;
@@ -164,7 +164,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'purchase.add-payment', 'method' => 'post', 'class' => 'payment-form' ]) !!}
+                <form action="{{ route('purchase.add-payment') }}" method="POST" class="payment-form">
+@csrf
                     <div class="row">
                         <input type="hidden" name="balance">
                         <div class="col-md-6">
@@ -219,7 +220,7 @@
                     <input type="hidden" name="purchase_id">
 
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -233,7 +234,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'purchase.update-payment', 'method' => 'post', 'class' => 'payment-form' ]) !!}
+                <form action="{{ route('purchase.update-payment') }}" method="POST" class="payment-form">
+@csrf
                     <div class="row">
                         <div class="col-md-6">
                             <label>{{trans('file.Recieved Amount')}} *</label>
@@ -283,7 +285,7 @@
                     <input type="hidden" name="payment_id">
 
                     <button type="submit" class="btn btn-primary">{{trans('file.update')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -393,7 +395,8 @@
                 cols += '<td>' + account_name[index] + '</td>';
                 cols += '<td>' + paid_amount[index] + '</td>';
                 cols += '<td>' + paying_method[index] + '</td>';
-                cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + payment_id[index] +'" data-clicked=false data-toggle="modal" data-target="#edit-payment"><i class="dripicons-document-edit"></i> Edit</button></li><li class="divider"></li>{{ App\HtmlForm\Form::open(['route' => 'purchase.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmDeletePayment()"><i class="dripicons-trash"></i> Delete</button></li>{{ App\HtmlForm\Form::close() }}</ul></div></td>'
+                cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + payment_id[index] +'" data-clicked=false data-toggle="modal" data-target="#edit-payment"><i class="dripicons-document-edit"></i> Edit</button></li><li class="divider"></li><form action="{{ route('purchase.delete-payment') }}" method="POST">
+@csrf<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmDeletePayment()"><i class="dripicons-trash"></i> Delete</button></li></form></ul></div></td>'
                 newRow.append(cols);
                 newBody.append(newRow);
                 $("table.payment-list").append(newBody);

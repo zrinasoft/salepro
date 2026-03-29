@@ -6,7 +6,8 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Payment Report')}}</h3>
             </div>
-            {!! App\HtmlForm\Form::open(['route' => 'report.paymentByDate', 'method' => 'post']) !!}
+            <form action="{{ route('report.paymentByDate') }}" method="POST">
+@csrf
             <div class="col-md-6 offset-md-3 mt-3 mb-3">
                 <div class="form-group row">
                     <label class="d-tc mt-2"><strong>{{trans('file.Choose Your Date')}}</strong> &nbsp;</label>
@@ -22,7 +23,7 @@
                     </div>
                 </div>
             </div>
-            {!! App\HtmlForm\Form::close() !!}
+            </form>
         </div>
     </div>
     <div class="table-responsive mb-4">

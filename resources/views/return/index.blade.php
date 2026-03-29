@@ -53,11 +53,13 @@
                                 @endif
                                 <li class="divider"></li>
                                 @if(in_array("returns-delete", $all_permission))
-                                {{ App\HtmlForm\Form::open(['route' => ['return-sale.destroy', $return->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('return-sale.destroy', [$return->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                                 @endif
                             </ul>
                         </div>
@@ -84,10 +86,11 @@
             <div class="row">
                 <div class="col-md-3">
                     <button id="print-btn" type="button" class="btn btn-default btn-sm d-print-none"><i class="dripicons-print"></i> {{trans('file.Print')}}</button>
-                    {{ App\HtmlForm\Form::open(['route' => 'return-sale.sendmail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
+                    <form action="{{ route('return-sale.sendmail') }}" method="POST" class="sendmail-form">
+@csrf
                         <input type="hidden" name="return_id">
                         <button class="btn btn-default btn-sm d-print-none"><i class="dripicons-mail"></i> {{trans('file.Email')}}</button>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
                 <div class="col-md-6">
                     <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">{{$general_setting->site_title}}</h3>

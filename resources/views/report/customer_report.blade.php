@@ -5,7 +5,8 @@
                 <div class="card-header mt-2">
                     <h3 class="text-center">{{trans('file.Customer Report')}}</h3>
                 </div>
-                {!! App\HtmlForm\Form::open(['route' => 'report.customer', 'method' => 'post']) !!}
+                <form action="{{ route('report.customer') }}" method="POST">
+@csrf
                 <div class="row mb-3">
                     <div class="col-md-4 offset-md-2 mt-3">
                         <div class="form-group row">
@@ -43,7 +44,7 @@
                     </div>
                 </div>
                 <input type="hidden" name="customer_id_hidden" value="{{$customer_id}}"/>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
             </div>
         </div>
         <ul class="nav nav-tabs ml-4 mt-3" role="tablist">

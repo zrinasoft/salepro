@@ -5,7 +5,8 @@
                 <div class="card-header mt-2">
                     <h3 class="text-center">{{trans('file.Supplier Report')}}</h3>
                 </div>
-                {!! App\HtmlForm\Form::open(['route' => 'report.supplier', 'method' => 'post']) !!}
+                <form action="{{ route('report.supplier') }}" method="POST">
+@csrf
                 <div class="row mb-3">
                     <div class="col-md-4 offset-md-1 mt-3">
                         <div class="form-group row">
@@ -42,7 +43,7 @@
                         </div>
                     </div>
                 </div>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
             </div>
         </div>
         <ul class="nav nav-tabs ml-4 mt-3" role="tablist">

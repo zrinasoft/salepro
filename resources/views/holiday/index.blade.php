@@ -37,9 +37,11 @@
                         	<button type="button" class="btn btn-sm btn-success btn-approve" title="{{trans('file.Approve')}}" data-id="{{$holiday->id}}"><i class="fa fa-check"></i></button>
                         	@endif
                         	<button type="button" class="btn btn-sm btn-primary btn-edit" title="{{trans('file.edit')}}" data-id="{{$holiday->id}}" data-from="{{date($general_setting->date_format, strtotime($holiday->from_date))}}" data-to="{{date($general_setting->date_format, strtotime($holiday->to_date))}}" data-note="{{$holiday->note}}" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i></button>
-                            {{ App\HtmlForm\Form::open(['route' => ['holidays.destroy', $holiday->id], 'method' => 'DELETE'] ) }}
+                            <form action="{{ route('holidays.destroy', [$holiday->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                             <button type="submit" class="btn btn-sm btn-danger" onclick="return confirmDelete()" title="{{trans('file.delete')}}"><i class="dripicons-trash"></i></button>
-                            {{ App\HtmlForm\Form::close() }}
+                            </form>
                         </div>
                     </td>
                 </tr>
@@ -58,7 +60,8 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'holidays.store', 'method' => 'post']) !!}
+                <form action="{{ route('holidays.store') }}" method="POST">
+@csrf
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.From')}} *</label>
@@ -76,7 +79,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -91,7 +94,9 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => ['holidays.update', 1], 'method' => 'put']) !!}
+                <form action="{{ route('holidays.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.From')}} *</label>
@@ -110,7 +115,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>

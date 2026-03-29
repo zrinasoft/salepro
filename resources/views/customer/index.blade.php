@@ -72,11 +72,13 @@
                                 </li>
                                 <li class="divider"></li>
                                 @if(in_array("customers-delete", $all_permission))
-                                {{ App\HtmlForm\Form::open(['route' => ['customer.destroy', $customer->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('customer.destroy', [$customer->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                                 @endif
                             </ul>
                         </div>
@@ -91,7 +93,8 @@
 <div id="importCustomer" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'customer.import', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('customer.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Import Customer')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -103,7 +106,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -115,7 +118,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary" id="submit-button">
         </div>
-        {!! App\HtmlForm\Form::close() !!}
+        </form>
       </div>
     </div>
 </div>
@@ -123,7 +126,8 @@
 <div id="depositModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'customer.addDeposit', 'method' => 'post']) !!}
+        <form action="{{ route('customer.addDeposit') }}" method="POST">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Deposit')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -141,7 +145,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary" id="submit-button">
         </div>
-        {!! App\HtmlForm\Form::close() !!}
+        </form>
       </div>
     </div>
 </div>
@@ -180,7 +184,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'customer.updateDeposit', 'method' => 'post']) !!}
+                <form action="{{ route('customer.updateDeposit') }}" method="POST">
+@csrf
                     <div class="form-group">
                         <label>{{trans('file.Amount')}} *</label>
                         <input type="number" name="amount" step="any" class="form-control" required>
@@ -191,7 +196,7 @@
                     </div>
                     <input type="hidden" name="deposit_id">
                     <button type="submit" class="btn btn-primary">{{trans('file.update')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -240,7 +245,8 @@
                 else
                     cols += '<td>N/A</td>';
                 cols += '<td>' + data[4][index] + '<br>' + data[5][index] + '</td>';
-                cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + data[0][index] +'" data-toggle="modal" data-target="#edit-deposit"><i class="dripicons-document-edit"></i> {{trans("file.edit")}}</button></li><li class="divider"></li>{{ App\HtmlForm\Form::open(['route' => 'customer.deleteDeposit', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + data[0][index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ App\HtmlForm\Form::close() }}</ul></div></td>'
+                cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + data[0][index] +'" data-toggle="modal" data-target="#edit-deposit"><i class="dripicons-document-edit"></i> {{trans("file.edit")}}</button></li><li class="divider"></li><form action="{{ route('customer.deleteDeposit') }}" method="POST">
+@csrf<li><input type="hidden" name="id" value="' + data[0][index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li></form></ul></div></td>'
                 newRow.append(cols);
                 newBody.append(newRow);
                 $("table.deposit-list").append(newBody);

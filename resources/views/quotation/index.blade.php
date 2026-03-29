@@ -75,11 +75,13 @@
                                 </li>
                                 <li class="divider"></li>
                                 @if(in_array("quotes-delete", $all_permission))
-                                {{ App\HtmlForm\Form::open(['route' => ['quotations.destroy', $quotation->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('quotations.destroy', [$quotation->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                                 @endif
                             </ul>
                         </div>
@@ -109,10 +111,11 @@
             <div class="row">
                 <div class="col-md-3">
                     <button id="print-btn" type="button" class="btn btn-default btn-sm d-print-none"><i class="dripicons-print"></i> {{trans('file.Print')}}</button>
-                    {{ App\HtmlForm\Form::open(['route' => 'quotation.sendmail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
+                    <form action="{{ route('quotation.sendmail') }}" method="POST" class="sendmail-form">
+@csrf
                         <input type="hidden" name="quotation_id">
                         <button class="btn btn-default btn-sm d-print-none"><i class="dripicons-mail"></i> {{trans('file.Email')}}</button>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
                 <div class="col-md-6">
                     <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">{{$general_setting->site_title}}</h3>

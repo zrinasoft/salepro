@@ -53,10 +53,12 @@
                         <td>{{$user->name}}</td>
                         <td>
                             <div class="btn-group">
-                                {{ App\HtmlForm\Form::open(['route' => ['attendance.destroy', $attendance->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('attendance.destroy', [$attendance->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-danger" onclick="return confirmDelete()"
                                         title="{{trans('file.delete')}}"><i class="dripicons-trash"></i></button>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </div>
                         </td>
                     </tr>
@@ -78,7 +80,8 @@
                 <div class="modal-body">
                     <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                             .</small></p>
-                    {!! App\HtmlForm\Form::open(['route' => 'attendance.store', 'method' => 'post', 'files' => true]) !!}
+                    <form action="{{ route('attendance.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
                     <div class="row">
                         <div class="col-md-6 form-group">
                             <label>{{trans('file.Employee')}} *</label>
@@ -113,7 +116,7 @@
                     <div class="form-group">
                         <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
             </div>
         </div>

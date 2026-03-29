@@ -55,11 +55,13 @@
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li><button type="button" data-id="{{$account->id}}" data-account_no="{{$account->account_no}}" data-name="{{$account->name}}"  data-initial_balance="{{$account->initial_balance}}" data-note="{{$account->note}}" class="edit-btn btn btn-link" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['accounts.destroy', $account->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('accounts.destroy', [$account->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -88,7 +90,9 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => ['accounts.update', 1], 'method' => 'put']) !!}
+                <form action="{{ route('accounts.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
                     <div class="form-group">
                         <label>{{trans('file.Account')}} No *</label>
                         <input type="text" name="account_no" required class="form-control">
@@ -109,7 +113,7 @@
                     <div class="form-group">
                         <button type="submit" class="btn btn-primary">{{trans('file.update')}}</button>
                     </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>

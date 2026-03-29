@@ -61,11 +61,13 @@
                                 @endif
                                 <li class="divider"></li>
                                 @if(in_array("suppliers-delete", $all_permission))
-                                {{ App\HtmlForm\Form::open(['route' => ['supplier.destroy', $supplier->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('supplier.destroy', [$supplier->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                                 @endif
                             </ul>
                         </div>
@@ -80,7 +82,8 @@
 <div id="importSupplier" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 	<div role="document" class="modal-dialog">
 	  <div class="modal-content">
-	  	{!! App\HtmlForm\Form::open(['route' => 'supplier.import', 'method' => 'post', 'files' => true]) !!}
+	  	<form action="{{ route('supplier.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
 	    <div class="modal-header">
 	      <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Import Supplier')}}</h5>
 	      <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -93,7 +96,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -105,7 +108,7 @@
             </div>
 	        <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary" id="submit-button">
 		</div>
-		{!! App\HtmlForm\Form::close() !!}
+		</form>
 	  </div>
 	</div>
 </div>

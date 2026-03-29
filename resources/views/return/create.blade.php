@@ -12,7 +12,8 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! App\HtmlForm\Form::open(['route' => 'return-sale.store', 'method' => 'post', 'files' => true, 'class' => 'payment-form']) !!}
+                        <form action="{{ route('return-sale.store') }}" method="POST" class="payment-form" enctype="multipart/form-data">
+@csrf
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -168,7 +169,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>
@@ -242,7 +243,8 @@
 <div id="cash-register-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'cashRegister.store', 'method' => 'post']) !!}
+        <form action="{{ route('cashRegister.store') }}" method="POST">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Cash Register')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -267,7 +269,7 @@
               </div>
             </div>
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
       </div>
     </div>
 </div>

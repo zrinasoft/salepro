@@ -67,11 +67,13 @@
                                 </button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['unit.destroy', $unit->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('unit.destroy', [$unit->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -86,7 +88,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
         <div class="modal-content">
-            {!! App\HtmlForm\Form::open(['route' => 'unit.store', 'method' => 'post']) !!}
+            <form action="{{ route('unit.store') }}" method="POST">
+@csrf
             <div class="modal-header">
                 <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Unit')}}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -96,11 +99,11 @@
                 <form>
                     <div class="form-group">
                     <label>{{trans('file.Code')}} *</label>
-                    {{Form::text('unit_code',null,array('required' => 'required', 'class' => 'form-control'))}}
+                    <input type="text" name="unit_code" required="required" class="form-control">
                     </div>
                     <div class="form-group">
                         <label>{{trans('file.name')}} *</label>
-                        {{Form::text('unit_name',null,array('required' => 'required', 'class' => 'form-control'))}}
+                        <input type="text" name="unit_name" required="required" class="form-control">
                     </div>
                     <div class="form-group">
                         <label>{{trans('file.Base Unit')}}</label>
@@ -122,7 +125,7 @@
                     <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </form>
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
     </div>
 </div>
 </div>
@@ -130,7 +133,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => ['unit.update',1], 'method' => 'put']) !!}
+        <form action="{{ route('unit.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Update Unit')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -141,11 +146,11 @@
                 <input type="hidden" name="unit_id">
                 <div class="form-group">
                 <label>{{trans('file.Code')}} *</label>
-                {{Form::text('unit_code',null,array('required' => 'required', 'class' => 'form-control'))}}
+                <input type="text" name="unit_code" required="required" class="form-control">
                 </div>
                 <div class="form-group">
                     <label>{{trans('file.name')}} *</label>
-                    {{Form::text('unit_name',null,array('required' => 'required', 'class' => 'form-control'))}}
+                    <input type="text" name="unit_name" required="required" class="form-control">
                 </div>
                 <div class="form-group">
                     <label>{{trans('file.Base Unit')}}</label>
@@ -167,7 +172,7 @@
                 <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </form>
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -175,7 +180,8 @@
 <div id="importUnit" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'unit.import', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('unit.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Import Unit')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -187,7 +193,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -199,7 +205,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
       </div>
     </div>
 </div>

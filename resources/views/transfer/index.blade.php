@@ -70,11 +70,13 @@
                                 @endif
                                 <li class="divider"></li>
                                 @if(in_array("transfers-delete", $all_permission))
-                                {{ App\HtmlForm\Form::open(['route' => ['transfers.destroy', $transfer->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('transfers.destroy', [$transfer->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                                 @endif
                             </ul>
                         </div>

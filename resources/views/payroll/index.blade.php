@@ -69,12 +69,14 @@
                                                 class="dripicons-document-edit"></i> {{trans('file.edit')}}</button>
                                     </li>
                                     <li class="divider"></li>
-                                    {{ App\HtmlForm\Form::open(['route' => ['payroll.destroy', $payroll->id], 'method' => 'DELETE'] ) }}
+                                    <form action="{{ route('payroll.destroy', [$payroll->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                     <li>
                                         <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i
                                                 class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                     </li>
-                                    {{ App\HtmlForm\Form::close() }}
+                                    </form>
                                 </ul>
                             </div>
                         </td>
@@ -109,7 +111,8 @@
                 <div class="modal-body">
                     <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                             .</small></p>
-                    {!! App\HtmlForm\Form::open(['route' => 'payroll.store', 'method' => 'post', 'files' => true]) !!}
+                    <form action="{{ route('payroll.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
                     <div class="row">
                         <div class="col-md-6 form-group">
                             <label>{{trans('file.Employee')}} *</label>
@@ -155,7 +158,7 @@
                     <div class="form-group">
                         <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
             </div>
         </div>
@@ -173,7 +176,9 @@
                 <div class="modal-body">
                     <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                             .</small></p>
-                    {!! App\HtmlForm\Form::open(['route' => ['payroll.update', 1], 'method' => 'put', 'files' => true]) !!}
+                    <form action="{{ route('payroll.update', [1]) }}" method="POST" enctype="multipart/form-data">
+@csrf
+@method('PUT')
                     <div class="row">
                         <div class="col-md-6 form-group">
                             <input type="hidden" name="payroll_id">
@@ -220,7 +225,7 @@
                     <div class="form-group">
                         <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
             </div>
         </div>

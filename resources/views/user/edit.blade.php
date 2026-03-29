@@ -13,7 +13,9 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! App\HtmlForm\Form::open(['route' => ['user.update', $lims_user_data->id], 'method' => 'put', 'files' => true]) !!}
+                        <form action="{{ route('user.update', [$lims_user_data->id]) }}" method="POST" enctype="multipart/form-data">
+@csrf
+@method('PUT')
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -93,7 +95,7 @@
                                     </div>
                                 </div>
                             </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>

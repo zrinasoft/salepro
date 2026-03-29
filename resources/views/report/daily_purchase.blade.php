@@ -4,7 +4,8 @@
 	<div class="container-fluid">
 		<div class="card">
 			<div class="card-body">
-				{{ App\HtmlForm\Form::open(['route' => ['report.dailyPurchaseByWarehouse', $year, $month], 'method' => 'post', 'id' => 'report-form']) }}
+				<form action="{{ route('report.dailyPurchaseByWarehouse', [$year, $month]) }}" method="POST" id="report-form">
+@csrf
 				<input type="hidden" name="warehouse_id_hidden" value="{{$warehouse_id}}">
 				<h4 class="text-center">{{trans('file.Daily Purchase Report')}} &nbsp;&nbsp;
 				<select class="selectpicker" id="warehouse_id" name="warehouse_id">

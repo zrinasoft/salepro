@@ -23,7 +23,9 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! App\HtmlForm\Form::open(['route' => ['user.profileUpdate', Auth::id()], 'method' => 'put']) !!}
+                        <form action="{{ route('user.profileUpdate', [Auth::id()]) }}" method="POST">
+@csrf
+@method('PUT')
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -57,7 +59,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>
@@ -68,7 +70,9 @@
                         <h4>{{trans('file.Change Password')}}</h4>
                     </div>
                     <div class="card-body">
-                        {!! App\HtmlForm\Form::open(['route' => ['user.password', Auth::id()], 'method' => 'put']) !!}
+                        <form action="{{ route('user.password', [Auth::id()]) }}" method="POST">
+@csrf
+@method('PUT')
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -92,7 +96,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>

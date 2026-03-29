@@ -15,7 +15,8 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! App\HtmlForm\Form::open(['route' => 'purchase.import', 'method' => 'post', 'files' => true, 'id' => 'purchase-form']) !!}
+                        <form action="{{ route('purchase.import') }}" method="POST" id="purchase-form" enctype="multipart/form-data">
+@csrf
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
@@ -156,7 +157,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>

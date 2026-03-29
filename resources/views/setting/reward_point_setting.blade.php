@@ -16,7 +16,8 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! App\HtmlForm\Form::open(['route' => 'setting.rewardPointStore', 'files' => true, 'method' => 'post']) !!}
+                        <form action="{{ route('setting.rewardPointStore') }}" method="POST" enctype="multipart/form-data">
+@csrf
                             <div class="row">
                                 <div class="col-md-3 mt-3">
                                     <div class="form-group">
@@ -64,7 +65,7 @@
                                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                                 </div>
                             </div>
-                        {!! App\HtmlForm\Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>

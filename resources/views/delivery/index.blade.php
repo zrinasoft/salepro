@@ -58,11 +58,12 @@
                                     <button type="button" data-id="{{$delivery->id}}" class="open-EditCategoryDialog btn btn-link"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['delivery.delete', $delivery->id], 'method' => 'post'] ) }}
+                                <form action="{{ route('delivery.delete', [$delivery->id]) }}" method="POST">
+@csrf
                                 <li>
                                   <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -82,10 +83,11 @@
                 <div class="col-md-3">
                     <button id="print-btn" type="button" class="btn btn-default btn-sm d-print-none"><i class="dripicons-print"></i> {{trans('file.Print')}}</button>
 
-                    {{ App\HtmlForm\Form::open(['route' => 'delivery.sendMail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
+                    <form action="{{ route('delivery.sendMail') }}" method="POST" class="sendmail-form">
+@csrf
                         <input type="hidden" name="delivery_id">
                         <button class="btn btn-default btn-sm d-print-none"><i class="dripicons-mail"></i> {{trans('file.Email')}}</button>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
                 <div class="col-md-6">
                     <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">
@@ -131,7 +133,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'delivery.update', 'method' => 'post', 'files' => true]) !!}
+                <form action="{{ route('delivery.update') }}" method="POST" enctype="multipart/form-data">
+@csrf
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.Delivery Reference')}}</label>
@@ -177,7 +180,7 @@
                 <input type="hidden" name="reference_no">
                 <input type="hidden" name="delivery_id">
                 <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>

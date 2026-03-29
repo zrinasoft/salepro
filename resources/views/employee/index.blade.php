@@ -98,12 +98,14 @@
                                     @endif
                                     <li class="divider"></li>
                                     @if(in_array("employees-delete", $all_permission))
-                                        {{ App\HtmlForm\Form::open(['route' => ['employees.destroy', $employee->id], 'method' => 'DELETE'] ) }}
+                                        <form action="{{ route('employees.destroy', [$employee->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                         <li>
                                             <button type="submit" class="btn btn-link" onclick="return confirmDelete()">
                                                 <i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                         </li>
-                                        {{ App\HtmlForm\Form::close() }}
+                                        </form>
                                     @endif
                                 </ul>
                             </div>
@@ -127,7 +129,9 @@
                 <div class="modal-body">
                     <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                             .</small></p>
-                    {!! App\HtmlForm\Form::open(['route' => ['employees.update', 1], 'method' => 'put', 'files' => true]) !!}
+                    <form action="{{ route('employees.update', [1]) }}" method="POST" enctype="multipart/form-data">
+@csrf
+@method('PUT')
                     <div class="row">
                         <div class="col-md-6 form-group">
                             <input type="hidden" name="employee_id"/>
@@ -170,7 +174,7 @@
                     <div class="form-group">
                         <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
             </div>
         </div>

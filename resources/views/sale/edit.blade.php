@@ -16,7 +16,9 @@
                             <p class="italic">
                                 <small>{{trans('file.The field labels marked with * are required input fields')}}
                                     .</small></p>
-                            {!! App\HtmlForm\Form::open(['route' => ['sales.update', $lims_sale_data->id], 'method' => 'put', 'files' => true, 'id' => 'payment-form']) !!}
+                            <form action="{{ route('sales.update', [$lims_sale_data->id]) }}" method="POST" id="payment-form" enctype="multipart/form-data">
+@csrf
+@method('PUT')
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="row">
@@ -404,7 +406,7 @@
                                     </div>
                                 </div>
                             </div>
-                            {!! App\HtmlForm\Form::close() !!}
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -488,7 +490,8 @@
              class="modal fade text-left">
             <div role="document" class="modal-dialog">
                 <div class="modal-content">
-                    {!! App\HtmlForm\Form::open(['route' => 'cashRegister.store', 'method' => 'post']) !!}
+                    <form action="{{ route('cashRegister.store') }}" method="POST">
+@csrf
                     <div class="modal-header">
                         <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Cash Register')}}</h5>
                         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span
@@ -518,7 +521,7 @@
                             </div>
                         </div>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                 </div>
             </div>
         </div>

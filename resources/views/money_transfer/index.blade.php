@@ -41,11 +41,13 @@
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li><button type="button" id="edit-btn" data-id="{{$money_transfer->id}}" data-from_id="{{$money_transfer->from_account_id}}" data-to_id="{{$money_transfer->to_account_id}}" data-amount="{{$money_transfer->amount}}"  class=" btn btn-link" data-toggle="modal" data-target="#edit-money-transfer-modal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['money-transfers.destroy', $money_transfer->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('money-transfers.destroy', [$money_transfer->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -75,7 +77,8 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'money-transfers.store', 'method' => 'post']) !!}
+                <form action="{{ route('money-transfers.store') }}" method="POST">
+@csrf
                   <div class="row">
                       <div class="col-md-6 form-group">
                           <label> {{trans('file.From Account')}} *</label>
@@ -102,7 +105,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -118,7 +121,9 @@
             </div>
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => ['money-transfers.update', 1], 'method' => 'put']) !!}
+                <form action="{{ route('money-transfers.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
                   <div class="row">
                         <input type="hidden" name="id">
                       <div class="col-md-6 form-group">
@@ -146,7 +151,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>

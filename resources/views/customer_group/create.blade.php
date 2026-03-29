@@ -44,11 +44,13 @@
                                     </button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['customer_group.destroy', $customer_group->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('customer_group.destroy', [$customer_group->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -62,7 +64,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 <div role="document" class="modal-dialog">
   <div class="modal-content">
-    {!! App\HtmlForm\Form::open(['route' => 'customer_group.store', 'method' => 'post']) !!}
+    <form action="{{ route('customer_group.store') }}" method="POST">
+@csrf
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Customer Group')}}</h5>
       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -84,7 +87,7 @@
       </form>
     </div>
 
-    {{ App\HtmlForm\Form::close() }}
+    </form>
   </div>
 </div>
 </div>
@@ -92,7 +95,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 <div role="document" class="modal-dialog">
   <div class="modal-content">
-    {!! App\HtmlForm\Form::open(['route' => ['customer_group.update',1], 'method' => 'put']) !!}
+    <form action="{{ route('customer_group.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Update Customer Group')}}</h5>
       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -112,7 +117,7 @@
           <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
     </div>
-    {{ App\HtmlForm\Form::close() }}
+    </form>
   </div>
 </div>
 </div>
@@ -120,7 +125,8 @@
 <div id="importcustomer_group" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 <div role="document" class="modal-dialog">
   <div class="modal-content">
-    {!! App\HtmlForm\Form::open(['route' => 'customer_group.import', 'method' => 'post', 'files' => true]) !!}
+    <form action="{{ route('customer_group.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Import Customer Group')}}</h5>
       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -132,7 +138,7 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label>{{trans('file.Upload CSV File')}} *</label>
-                    {{Form::file('file', array('class' => 'form-control','required'))}}
+                    <input type="file" name="file" class="form-control" required>
                 </div>
             </div>
             <div class="col-md-6">
@@ -145,7 +151,7 @@
 
         <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
     </div>
-    {{ App\HtmlForm\Form::close() }}
+    </form>
   </div>
 </div>
 </div>

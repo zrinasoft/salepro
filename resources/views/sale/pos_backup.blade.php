@@ -502,11 +502,12 @@
             <ul id="report" class="collapse list-unstyled ">
               @if($profit_loss_active)
               <li id="profit-loss-report-menu">
-                {!! App\HtmlForm\Form::open(['route' => 'report.profitLoss', 'method' => 'post', 'id' => 'profitLoss-report-form']) !!}
+                <form action="{{ route('report.profitLoss') }}" method="POST" id="profitLoss-report-form">
+@csrf
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                 <a id="profitLoss-link" href="">{{trans('file.Summary Report')}}</a>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
               </li>
               @endif
               @if($best_seller_active)
@@ -516,12 +517,13 @@
               @endif
               @if($product_report_active)
               <li id="product-report-menu">
-                {!! App\HtmlForm\Form::open(['route' => 'report.product', 'method' => 'post', 'id' => 'product-report-form']) !!}
+                <form action="{{ route('report.product') }}" method="POST" id="product-report-form">
+@csrf
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                 <input type="hidden" name="warehouse_id" value="0" />
                 <a id="report-link" href="">{{trans('file.Product Report')}}</a>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
               </li>
               @endif
               @if($daily_sale_active)
@@ -546,31 +548,34 @@
               @endif
               @if($sale_report_active)
               <li id="sale-report-menu">
-                {!! App\HtmlForm\Form::open(['route' => 'report.sale', 'method' => 'post', 'id' => 'sale-report-form']) !!}
+                <form action="{{ route('report.sale') }}" method="POST" id="sale-report-form">
+@csrf
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                 <input type="hidden" name="warehouse_id" value="0" />
                 <a id="sale-report-link" href="">{{trans('file.Sale Report')}}</a>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
               </li>
               @endif
               @if($payment_report_active)
               <li id="payment-report-menu">
-                {!! App\HtmlForm\Form::open(['route' => 'report.paymentByDate', 'method' => 'post', 'id' => 'payment-report-form']) !!}
+                <form action="{{ route('report.paymentByDate') }}" method="POST" id="payment-report-form">
+@csrf
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                 <a id="payment-report-link" href="">{{trans('file.Payment Report')}}</a>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
               </li>
               @endif
               @if($purchase_report_active)
               <li id="purchase-report-menu">
-                {!! App\HtmlForm\Form::open(['route' => 'report.purchase', 'method' => 'post', 'id' => 'purchase-report-form']) !!}
+                <form action="{{ route('report.purchase') }}" method="POST" id="purchase-report-form">
+@csrf
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                 <input type="hidden" name="warehouse_id" value="0" />
                 <a id="purchase-report-link" href="">{{trans('file.Purchase Report')}}</a>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
               </li>
               @endif
               @if($warehouse_report_active)
@@ -605,11 +610,12 @@
               @endif
               @if($due_report_active)
               <li id="due-report-menu">
-                {!! App\HtmlForm\Form::open(['route' => 'report.dueByDate', 'method' => 'post', 'id' => 'due-report-form']) !!}
+                <form action="{{ route('report.dueByDate') }}" method="POST" id="due-report-form">
+@csrf
                 <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}" />
                 <input type="hidden" name="end_date" value="{{date('Y-m-d')}}" />
                 <a id="due-report-link" href="">{{trans('file.Due Report')}}</a>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
               </li>
               @endif
             </ul>
@@ -739,7 +745,8 @@
             <div class="col-md-6">
                 <div class="card">
                     <div class="card-body" style="padding-bottom: 0">
-                        {!! App\HtmlForm\Form::open(['route' => 'sales.store', 'method' => 'post', 'files' => true, 'class' => 'payment-form']) !!}
+                        <form action="{{ route('sales.store') }}" method="POST" class="payment-form" enctype="multipart/form-data">
+@csrf
                         @php
                             if($lims_pos_setting_data)
                                 $keybord_active = $lims_pos_setting_data->keybord_active;
@@ -1097,7 +1104,7 @@
                 </div>
             </div>
 
-            {!! App\HtmlForm\Form::close() !!}
+            </form>
             <!-- product list -->
             <div class="col-md-6">
                 <!-- navbar-->
@@ -1382,7 +1389,8 @@
             <div id="addCustomer" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
                 <div role="document" class="modal-dialog">
                   <div class="modal-content">
-                    {!! App\HtmlForm\Form::open(['route' => 'customer.store', 'method' => 'post', 'files' => true]) !!}
+                    <form action="{{ route('customer.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
                     <div class="modal-header">
                       <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Customer')}}</h5>
                       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -1422,7 +1430,7 @@
                           <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
                         </div>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                   </div>
                 </div>
             </div>
@@ -1470,9 +1478,11 @@
                                             <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-success btn-sm" title="Edit"><i class="dripicons-document-edit"></i></a>&nbsp;
                                             @endif
                                             @if(in_array("sales-delete", $all_permission))
-                                            {{ App\HtmlForm\Form::open(['route' => ['sales.destroy', $sale->id], 'method' => 'DELETE'] ) }}
+                                            <form action="{{ route('sales.destroy', [$sale->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirmDelete()" title="Delete"><i class="dripicons-trash"></i></button>
-                                            {{ App\HtmlForm\Form::close() }}
+                                            </form>
                                             @endif
                                         </div>
                                       </td>
@@ -1508,9 +1518,11 @@
                                             <a href="{{url('sales/'.$draft->id.'/create') }}" class="btn btn-success btn-sm" title="Edit"><i class="dripicons-document-edit"></i></a>&nbsp;
                                             @endif
                                             @if(in_array("sales-delete", $all_permission))
-                                            {{ App\HtmlForm\Form::open(['route' => ['sales.destroy', $draft->id], 'method' => 'DELETE'] ) }}
+                                            <form action="{{ route('sales.destroy', [$draft->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirmDelete()" title="Delete"><i class="dripicons-trash"></i></button>
-                                            {{ App\HtmlForm\Form::close() }}
+                                            </form>
                                             @endif
                                         </div>
                                       </td>
@@ -1529,7 +1541,8 @@
             <div id="cash-register-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
                 <div role="document" class="modal-dialog">
                   <div class="modal-content">
-                    {!! App\HtmlForm\Form::open(['route' => 'cashRegister.store', 'method' => 'post']) !!}
+                    <form action="{{ route('cashRegister.store') }}" method="POST">
+@csrf
                     <div class="modal-header">
                       <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Cash Register')}}</h5>
                       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -1554,7 +1567,7 @@
                           </div>
                         </div>
                     </div>
-                    {{ App\HtmlForm\Form::close() }}
+                    </form>
                   </div>
                 </div>
             </div>

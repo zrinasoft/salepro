@@ -41,7 +41,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'category.store', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('category.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Category')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -51,7 +52,7 @@
             <div class="row">
                 <div class="col-md-6 form-group">
                     <label>{{trans('file.name')}} *</label>
-                    {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => 'Type category name...'))}}
+                    <input type="text" name="name" required="required" class="form-control" placeholder="Type category name...">
                 </div>
                 <div class="col-md-6 form-group">
                     <label>{{trans('file.Image')}}</label>
@@ -59,7 +60,12 @@
                 </div>
                 <div class="col-md-6 form-group">
                     <label>{{trans('file.Parent Category')}}</label>
-                    {{Form::select('parent_id', $lims_categories, null, ['class' => 'form-control','placeholder' => 'No Parent Category'])}}
+                    <select name="parent_id" class="form-control" placeholder="No Parent Category">
+    <option value="">No Parent Category</option>
+    @foreach($lims_categories as $key => $value)
+        <option value="{{ $key }}">{{ $value }}</option>
+    @endforeach
+</select>
                 </div>
             </div>
 
@@ -67,7 +73,7 @@
               <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </div>
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -75,7 +81,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-        {{ App\HtmlForm\Form::open(['route' => ['category.update', 1], 'method' => 'PUT', 'files' => true] ) }}
+        <form action="{{ route('category.update', [1]) }}" method="POST" enctype="multipart/form-data">
+@csrf
+@method('PUT')
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Update Category')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -85,7 +93,7 @@
         <div class="row">
             <div class="col-md-6 form-group">
                 <label>{{trans('file.name')}} *</label>
-                {{Form::text('name',null, array('required' => 'required', 'class' => 'form-control'))}}
+                <input type="text" name="name" required="required" class="form-control">
             </div>
             <input type="hidden" name="category_id">
             <div class="col-md-6 form-group">
@@ -107,7 +115,7 @@
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
           </div>
         </div>
-      {{ App\HtmlForm\Form::close() }}
+      </form>
     </div>
   </div>
 </div>
@@ -115,7 +123,8 @@
 <div id="importCategory" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'category.import', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('category.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Import Category')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -127,7 +136,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -139,7 +148,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
-        {{ App\HtmlForm\Form::close() }}
+        </form>
       </div>
     </div>
 </div>

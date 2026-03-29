@@ -3,7 +3,8 @@
 	<div class="container-fluid">
 		<div class="card">
 			<div class="card-body">
-				{{ App\HtmlForm\Form::open(['route' => ['report.monthlySaleByWarehouse', $year], 'method' => 'post', 'id' => 'report-form']) }}
+				<form action="{{ route('report.monthlySaleByWarehouse', [$year]) }}" method="POST" id="report-form">
+@csrf
 				<input type="hidden" name="warehouse_id_hidden" value="{{$warehouse_id}}">
 				<h4 class="text-center">{{trans('file.Monthly Sale Report')}} &nbsp;&nbsp;
 				<select class="selectpicker" id="warehouse_id" name="warehouse_id">
@@ -13,7 +14,7 @@
 					@endforeach
 				</select>
 				</h4>
-				{{ App\HtmlForm\Form::close() }}
+				</form>
 				<div class="table-responsive mt-4">
 					<table class="table table-bordered" style="border-top: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6;">
 						<thead>

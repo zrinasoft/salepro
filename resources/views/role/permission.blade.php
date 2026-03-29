@@ -11,7 +11,8 @@
                     <div class="card-header d-flex align-items-center">
                         <h4>{{trans('file.Group Permission')}}</h4>
                     </div>
-                    {!! App\HtmlForm\Form::open(['route' => 'role.setPermission', 'method' => 'post']) !!}
+                    <form action="{{ route('role.setPermission') }}" method="POST">
+@csrf
                     <div class="card-body">
                     	<input type="hidden" name="role_id" value="{{$lims_role_data->id}}" />
 						<div class="table-responsive">
@@ -1339,7 +1340,7 @@
 	                        <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
 	                    </div>
                     </div>
-                    {!! App\HtmlForm\Form::close() !!}
+                    </form>
                 </div>
             </div>
         </div>

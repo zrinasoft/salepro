@@ -104,7 +104,8 @@
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                         .</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'notifications.store', 'method' => 'post']) !!}
+                <form action="{{ route('notifications.store') }}" method="POST">
+@csrf
                 <div class="row">
                     <?php
                     $lims_user_list = DB::table('users')->where([
@@ -129,7 +130,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -149,7 +150,8 @@
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                         .</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'expenses.store', 'method' => 'post']) !!}
+                <form action="{{ route('expenses.store') }}" method="POST">
+@csrf
                 <?php
                 $lims_expense_category_list = DB::table('expense_categories')->where('is_active', true)->get();
                 if (Auth::user()->role_id > 2)
@@ -210,7 +212,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -230,7 +232,8 @@
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                         .</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'report.warehouse', 'method' => 'post']) !!}
+                <form action="{{ route('report.warehouse') }}" method="POST">
+@csrf
                 <?php
                 $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
                 ?>
@@ -250,7 +253,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -270,7 +273,8 @@
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                         .</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'report.user', 'method' => 'post']) !!}
+                <form action="{{ route('report.user') }}" method="POST">
+@csrf
                 <?php
                 $lims_user_list = DB::table('users')->where('is_active', true)->get();
                 ?>
@@ -290,7 +294,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -310,7 +314,8 @@
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                         .</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'report.customer', 'method' => 'post']) !!}
+                <form action="{{ route('report.customer') }}" method="POST">
+@csrf
                 <?php
                 $lims_customer_list = DB::table('customers')->where('is_active', true)->get();
                 ?>
@@ -331,7 +336,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -351,7 +356,8 @@
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}
                         .</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'report.supplier', 'method' => 'post']) !!}
+                <form action="{{ route('report.supplier') }}" method="POST">
+@csrf
                 <?php
                 $lims_supplier_list = DB::table('suppliers')->where('is_active', true)->get();
                 ?>
@@ -372,7 +378,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>

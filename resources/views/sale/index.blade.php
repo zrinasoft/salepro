@@ -12,7 +12,7 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Sale List')}}</h3>
             </div>
-            {!! App\HtmlForm\Form::open(['route' => 'sales.index', 'method' => 'get']) !!}
+            <form action="{{ route('sales.index') }}" method="GET">
             <div class="row mb-3">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="d-flex">
@@ -49,7 +49,7 @@
                     </div>
                 </div>
             </div>
-            {!! App\HtmlForm\Form::close() !!}
+            </form>
         </div>
         @if(in_array("sales-add", $all_permission))
             <a href="{{route('sales.create')}}" class="btn btn-info"><i class="dripicons-plus"></i> {{trans('file.Add Sale')}}</a>&nbsp;
@@ -99,10 +99,11 @@
                     <div class="col-md-3">
                         <button id="print-btn" type="button" class="btn btn-default btn-sm d-print-none"><i class="dripicons-print"></i> {{trans('file.Print')}}</button>
 
-                        {{ App\HtmlForm\Form::open(['route' => 'sale.sendmail', 'method' => 'post', 'class' => 'sendmail-form'] ) }}
+                        <form action="{{ route('sale.sendmail') }}" method="POST" class="sendmail-form">
+@csrf
                             <input type="hidden" name="sale_id">
                             <button class="btn btn-default btn-sm d-print-none"><i class="dripicons-mail"></i> {{trans('file.Email')}}</button>
-                        {{ App\HtmlForm\Form::close() }}
+                        </form>
                     </div>
                     <div class="col-md-6">
                         <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">{{$general_setting->site_title}}</h3>
@@ -173,7 +174,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'sale.add-payment', 'method' => 'post', 'files' => true, 'class' => 'payment-form' ]) !!}
+                <form action="{{ route('sale.add-payment') }}" method="POST" class="payment-form" enctype="multipart/form-data">
+@csrf
                     <div class="row">
                         <input type="hidden" name="balance">
                         <div class="col-md-6">
@@ -250,7 +252,7 @@
                     <input type="hidden" name="sale_id">
 
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -264,7 +266,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'sale.update-payment', 'method' => 'post', 'class' => 'payment-form' ]) !!}
+                <form action="{{ route('sale.update-payment') }}" method="POST" class="payment-form">
+@csrf
                     <div class="row">
                         <div class="col-md-6">
                             <label>{{trans('file.Recieved Amount')}} *</label>
@@ -328,7 +331,7 @@
                     <input type="hidden" name="payment_id">
 
                     <button type="submit" class="btn btn-primary">{{trans('file.update')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -342,7 +345,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                {!! App\HtmlForm\Form::open(['route' => 'delivery.store', 'method' => 'post', 'files' => true]) !!}
+                <form action="{{ route('delivery.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
                 <div class="row">
                     <div class="col-md-6 form-group">
                         <label>{{trans('file.Delivery Reference')}}</label>
@@ -388,7 +392,7 @@
                 <input type="hidden" name="reference_no">
                 <input type="hidden" name="sale_id">
                 <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -507,9 +511,11 @@
                 cols += '<td>' + paid_amount[index] + '</td>';
                 cols += '<td>' + paying_method[index] + '</td>';
                 if(paying_method[index] != 'Paypal')
-                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + payment_id[index] +'" data-clicked=false data-toggle="modal" data-target="#edit-payment"><i class="dripicons-document-edit"></i> {{trans("file.edit")}}</button></li><li class="divider"></li>{{ App\HtmlForm\Form::open(['route' => 'sale.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ App\HtmlForm\Form::close() }}</ul></div></td>';
+                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><li><button type="button" class="btn btn-link edit-btn" data-id="' + payment_id[index] +'" data-clicked=false data-toggle="modal" data-target="#edit-payment"><i class="dripicons-document-edit"></i> {{trans("file.edit")}}</button></li><li class="divider"></li><form action="{{ route('sale.delete-payment') }}" method="POST">
+@csrf<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li></form></ul></div></td>';
                 else
-                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">{{ App\HtmlForm\Form::open(['route' => 'sale.delete-payment', 'method' => 'post'] ) }}<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li>{{ App\HtmlForm\Form::close() }}</ul></div></td>';
+                    cols += '<td><div class="btn-group"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{trans("file.action")}}<span class="caret"></span><span class="sr-only">Toggle Dropdown</span></button><ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu"><form action="{{ route('sale.delete-payment') }}" method="POST">
+@csrf<li><input type="hidden" name="id" value="' + payment_id[index] + '" /> <button type="submit" class="btn btn-link" onclick="return confirmPaymentDelete()"><i class="dripicons-trash"></i> {{trans("file.delete")}}</button></li></form></ul></div></td>';
 
                 newRow.append(cols);
                 newBody.append(newRow);

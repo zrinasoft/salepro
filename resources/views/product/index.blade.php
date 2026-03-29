@@ -48,7 +48,8 @@
 <div id="importProduct" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! App\HtmlForm\Form::open(['route' => 'product.import', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('product.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">Import Product</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -61,7 +62,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -71,9 +72,9 @@
                     </div>
                 </div>
            </div>
-            {{Form::submit('Submit', ['class' => 'btn btn-primary'])}}
+            <input type="submit" value="Submit" class="btn btn-primary">
         </div>
-        {!! App\HtmlForm\Form::close() !!}
+        </form>
       </div>
     </div>
 </div>

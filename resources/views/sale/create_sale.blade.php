@@ -575,11 +575,12 @@
                         <ul id="report" class="collapse list-unstyled ">
                             @if($profit_loss_active)
                                 <li id="profit-loss-report-menu">
-                                    {!! App\HtmlForm\Form::open(['route' => 'report.profitLoss', 'method' => 'post', 'id' => 'profitLoss-report-form']) !!}
+                                    <form action="{{ route('report.profitLoss') }}" method="POST" id="profitLoss-report-form">
+@csrf
                                     <input type="hidden" name="start_date" value="{{date('Y-m').'-'.'01'}}"/>
                                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}"/>
                                     <a id="profitLoss-link" href="">{{trans('file.Summary Report')}}</a>
-                                    {!! App\HtmlForm\Form::close() !!}
+                                    </form>
                                 </li>
                             @endif
                             @if($best_seller_active)
@@ -589,12 +590,13 @@
                             @endif
                             @if($product_report_active)
                                 <li id="product-report-menu">
-                                    {!! App\HtmlForm\Form::open(['route' => 'report.product', 'method' => 'post', 'id' => 'product-report-form']) !!}
+                                    <form action="{{ route('report.product') }}" method="POST" id="product-report-form">
+@csrf
                                     <input type="hidden" name="start_date" value="1988-04-18"/>
                                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}"/>
                                     <input type="hidden" name="warehouse_id" value="0"/>
                                     <a id="report-link" href="">{{trans('file.Product Report')}}</a>
-                                    {!! App\HtmlForm\Form::close() !!}
+                                    </form>
                                 </li>
                             @endif
                             @if($daily_sale_active)
@@ -619,31 +621,34 @@
                             @endif
                             @if($sale_report_active)
                                 <li id="sale-report-menu">
-                                    {!! App\HtmlForm\Form::open(['route' => 'report.sale', 'method' => 'post', 'id' => 'sale-report-form']) !!}
+                                    <form action="{{ route('report.sale') }}" method="POST" id="sale-report-form">
+@csrf
                                     <input type="hidden" name="start_date" value="1988-04-18"/>
                                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}"/>
                                     <input type="hidden" name="warehouse_id" value="0"/>
                                     <a id="sale-report-link" href="">{{trans('file.Sale Report')}}</a>
-                                    {!! App\HtmlForm\Form::close() !!}
+                                    </form>
                                 </li>
                             @endif
                             @if($payment_report_active)
                                 <li id="payment-report-menu">
-                                    {!! App\HtmlForm\Form::open(['route' => 'report.paymentByDate', 'method' => 'post', 'id' => 'payment-report-form']) !!}
+                                    <form action="{{ route('report.paymentByDate') }}" method="POST" id="payment-report-form">
+@csrf
                                     <input type="hidden" name="start_date" value="1988-04-18"/>
                                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}"/>
                                     <a id="payment-report-link" href="">{{trans('file.Payment Report')}}</a>
-                                    {!! App\HtmlForm\Form::close() !!}
+                                    </form>
                                 </li>
                             @endif
                             @if($purchase_report_active)
                                 <li id="purchase-report-menu">
-                                    {!! App\HtmlForm\Form::open(['route' => 'report.purchase', 'method' => 'post', 'id' => 'purchase-report-form']) !!}
+                                    <form action="{{ route('report.purchase') }}" method="POST" id="purchase-report-form">
+@csrf
                                     <input type="hidden" name="start_date" value="1988-04-18"/>
                                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}"/>
                                     <input type="hidden" name="warehouse_id" value="0"/>
                                     <a id="purchase-report-link" href="">{{trans('file.Purchase Report')}}</a>
-                                    {!! App\HtmlForm\Form::close() !!}
+                                    </form>
                                 </li>
                             @endif
                             @if($warehouse_report_active)
@@ -678,11 +683,12 @@
                             @endif
                             @if($due_report_active)
                                 <li id="due-report-menu">
-                                    {!! App\HtmlForm\Form::open(['route' => 'report.dueByDate', 'method' => 'post', 'id' => 'due-report-form']) !!}
+                                    <form action="{{ route('report.dueByDate') }}" method="POST" id="due-report-form">
+@csrf
                                     <input type="hidden" name="start_date" value="1988-04-18"/>
                                     <input type="hidden" name="end_date" value="{{date('Y-m-d')}}"/>
                                     <a id="due-report-link" href="">{{trans('file.Due Report')}}</a>
-                                    {!! App\HtmlForm\Form::close() !!}
+                                    </form>
                                 </li>
                             @endif
                         </ul>
@@ -826,7 +832,8 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="card-body">
-                            {!! App\HtmlForm\Form::open(['route' => 'sales.store', 'method' => 'post', 'files' => true, 'class' => 'payment-form']) !!}
+                            <form action="{{ route('sales.store') }}" method="POST" class="payment-form" enctype="multipart/form-data">
+@csrf
                             @php
                                 if($lims_pos_setting_data)
                                 $keybord_active = $lims_pos_setting_data->keybord_active;
@@ -1483,7 +1490,7 @@
                         </div>
                     </div>
                 </div>
-                {!! App\HtmlForm\Form::close() !!}
+                </form>
                 <!-- product list -->
                 <div class="col-md-6">
                     <!-- navbar-->
@@ -1782,7 +1789,8 @@
                      class="modal fade text-left">
                     <div role="document" class="modal-dialog">
                         <div class="modal-content">
-                            {!! App\HtmlForm\Form::open(['route' => 'customer.store', 'method' => 'post', 'files' => true]) !!}
+                            <form action="{{ route('customer.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
                             <div class="modal-header">
                                 <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Customer')}}</h5>
                                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span
@@ -1826,7 +1834,7 @@
                                     <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
                                 </div>
                             </div>
-                            {{ App\HtmlForm\Form::close() }}
+                            </form>
                         </div>
                     </div>
                 </div>

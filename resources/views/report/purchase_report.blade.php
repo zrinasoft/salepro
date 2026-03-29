@@ -10,7 +10,8 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Purchase Report')}}</h3>
             </div>
-            {!! App\HtmlForm\Form::open(['route' => 'report.purchase', 'method' => 'post']) !!}
+            <form action="{{ route('report.purchase') }}" method="POST">
+@csrf
             <div class="row mb-3">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="form-group row">
@@ -44,7 +45,7 @@
                     </div>
                 </div>
             </div>
-            {!! App\HtmlForm\Form::close() !!}
+            </form>
         </div>
     </div>
     <div class="table-responsive mb-4">

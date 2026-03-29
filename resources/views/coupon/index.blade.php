@@ -69,11 +69,13 @@
                             </button>
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li><button type="button" data-id="{{$coupon->id}}" data-code="{{$coupon->code}}" data-type="{{$coupon->type}}" data-amount="{{$coupon->amount}}" data-minimum_amount="{{$coupon->minimum_amount}}" data-quantity="{{$coupon->quantity}}" data-expired_date="{{$coupon->expired_date}}" class="edit-btn btn btn-link" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['coupons.destroy', $coupon->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('coupons.destroy', [$coupon->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -105,12 +107,13 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => 'coupons.store', 'method' => 'post']) !!}
+                <form action="{{ route('coupons.store') }}" method="POST">
+@csrf
                   <div class="row">
                       <div class="col-md-6 form-group">
                           <label>{{trans('file.Coupon Code')}} *</label>
                           <div class="input-group">
-                              {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control'))}}
+                              <input type="text" name="code" required="required" class="form-control">
                               <div class="input-group-append">
                                   <button type="button" class="btn btn-default btn-sm genbutton">{{trans('file.Generate')}}</button>
                               </div>
@@ -148,7 +151,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -163,13 +166,15 @@
           </div>
           <div class="modal-body">
             <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-              {!! App\HtmlForm\Form::open(['route' => ['coupons.update', 1], 'method' => 'put']) !!}
+              <form action="{{ route('coupons.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
               <div class="row">
                 <div class="col-md-6 form-group">
                     <label>{{trans('file.Coupon')}} {{trans('file.Code')}} *</label>
                     <div class="input-group">
                         <input type="hidden" name="coupon_id">
-                        {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control'))}}
+                        <input type="text" name="code" required="required" class="form-control">
                         <div class="input-group-append">
                             <button type="button" class="btn btn-default btn-sm genbutton">{{trans('file.Generate')}}</button>
                         </div>
@@ -207,7 +212,7 @@
               <div class="form-group">
                   <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
               </div>
-              {{ App\HtmlForm\Form::close() }}
+              </form>
           </div>
       </div>
   </div>

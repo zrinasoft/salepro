@@ -12,7 +12,7 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Expense List')}}</h3>
             </div>
-            {!! App\HtmlForm\Form::open(['route' => 'expenses.index', 'method' => 'get']) !!}
+            <form action="{{ route('expenses.index') }}" method="GET">
             <div class="row mb-3">
                 <div class="col-md-4 offset-md-2 mt-3">
                     <div class="form-group row">
@@ -32,7 +32,7 @@
                     </div>
                 </div>
             </div>
-            {!! App\HtmlForm\Form::close() !!}
+            </form>
         </div>
         @if(in_array("expenses-add", $all_permission))
             <button class="btn btn-info" data-toggle="modal" data-target="#expense-modal"><i class="dripicons-plus"></i> {{trans('file.Add Expense')}}</button>
@@ -78,11 +78,13 @@
                                 @endif
                                 @if(in_array("expenses-delete", $all_permission))
                                 <li class="divider"></li>
-                                {{ App\HtmlForm\Form::open(['route' => ['expenses.destroy', $expense->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('expenses.destroy', [$expense->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ App\HtmlForm\Form::close() }}
+                                </form>
                                 @endif
                             </ul>
                         </div>
@@ -113,7 +115,9 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! App\HtmlForm\Form::open(['route' => ['expenses.update', 1], 'method' => 'put']) !!}
+                <form action="{{ route('expenses.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
                 <?php
                     $lims_expense_category_list = DB::table('expense_categories')->where('is_active', true)->get();
                     if(Auth::user()->role_id > 2)
@@ -170,7 +174,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ App\HtmlForm\Form::close() }}
+                </form>
             </div>
         </div>
     </div>
