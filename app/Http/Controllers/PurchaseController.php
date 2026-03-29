@@ -230,10 +230,10 @@ class PurchaseController extends Controller
                         <button type="button" class="get-payment btn btn-link" data-id = "'.$purchase->id.'"><i class="fa fa-money"></i> '.trans('file.View Payment').'</button>
                     </li>';
                 if(in_array("purchases-delete", $request['all_permission']))
-                    $nestedData['options'] .= \Form::open(["route" => ["purchases.destroy", $purchase->id], "method" => "DELETE"] ).'
+                    $nestedData['options'] .= '<form action="'.route('purchases.destroy', $purchase->id).'" method="POST">'.csrf_field().method_field('DELETE').'
                             <li>
-                              <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> '.trans("file.delete").'</button>
-                            </li>'.\Form::close().'
+                                <button type="submit" class="btn btn-link" onclick="return confirm(\'Are you sure want to delete?\')"><i class="dripicons-trash"></i> '.trans('file.delete').'</button>
+                            </li></form>';
                         </ul>
                     </div>';
 

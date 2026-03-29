@@ -166,10 +166,10 @@ class ProductController extends Controller
                             <a href="'.route('products.edit', $product->id).'" class="btn btn-link"><i class="fa fa-edit"></i> '.trans('file.edit').'</a>
                         </li>';
                 if(in_array("products-delete", $request['all_permission']))
-                    $nestedData['options'] .= \Form::open(["route" => ["products.destroy", $product->id], "method" => "DELETE"] ).'
+                    $nestedData['options'] .= '<form action="'.route('products.destroy', $product->id).'" method="POST">'.csrf_field().method_field('DELETE').'
                             <li>
                               <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="fa fa-trash"></i> '.trans("file.delete").'</button>
-                            </li>'.\Form::close().'
+                            </li></form>';
                         </ul>
                     </div>';
                 // data for product details by one click

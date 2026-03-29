@@ -104,12 +104,12 @@ class CategoryController extends Controller
                                     <button type="button" data-id="'.$category->id.'" class="open-EditCategoryDialog btn btn-link" data-toggle="modal" data-target="#editModal" ><i class="dripicons-document-edit"></i> '.trans("file.edit").'</button>
                                 </li>
                                 <li class="divider"></li>'.
-                                \Form::open(["route" => ["category.destroy", $category->id], "method" => "DELETE"] ).'
+                                '<form action="'.route('category.destroy', $category->id).'" method="POST">'.csrf_field().method_field('DELETE').'
                                 <li>
-                                  <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> '.trans("file.delete").'</button>
-                                </li>'.\Form::close().'
-                            </ul>
-                        </div>';
+                                    <button type="submit" class="btn btn-link" onclick="return confirm(\'Are you sure want to delete?\')"><i class="dripicons-trash"></i> '.trans('file.delete').'</button>
+                                </li></form>' .
+                                '</ul>
+                                </div>';
                 $data[] = $nestedData;
             }
         }
