@@ -91,7 +91,7 @@
                 </div>
                 <div class="col-md-6">
                     <h3 id="exampleModalLabel" class="modal-title text-center container-fluid">
-                        <img src="{{url('public/logo', $general_setting->site_logo)}}" width="30">
+                        <img src="{{url('logo', $general_setting->site_logo)}}" width="30">
                         {{$general_setting->site_title}}
                     </h3>
                 </div>

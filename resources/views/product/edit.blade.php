@@ -298,7 +298,7 @@
                                                                         class="fa fa-trash"></i></button>
                                                             </i></td>
                                                         <td>
-                                                            <img src="{{url('public/images/product', $image)}}"
+                                                            <img src="{{url('images/product', $image)}}"
                                                                  height="60" width="60">
                                                             <input type="hidden" name="prev_img[]" value="{{$image}}">
                                                         </td>
