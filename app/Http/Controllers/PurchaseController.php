@@ -234,7 +234,7 @@ class PurchaseController extends Controller
                             <li>
                                 <button type="submit" class="btn btn-link" onclick="return confirm(\'Are you sure want to delete?\')"><i class="dripicons-trash"></i> '.trans('file.delete').'</button>
                             </li></form>';
-                        </ul>
+                $nestedData['options'] .= '</ul>
                     </div>';
 
                 // data for purchase details by one click

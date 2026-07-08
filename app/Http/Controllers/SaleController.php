@@ -294,7 +294,7 @@ class SaleController extends Controller
                             <li>
                               <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> '.trans("file.delete").'</button>
                             </li></form>';
-                        </ul>
+                $nestedData['options'] .= '</ul>
                     </div>';
                 // data for sale details by one click
                 $coupon = Coupon::find($sale->coupon_id);

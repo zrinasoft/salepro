@@ -170,7 +170,7 @@ class ProductController extends Controller
                             <li>
                               <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="fa fa-trash"></i> '.trans("file.delete").'</button>
                             </li></form>';
-                        </ul>
+                $nestedData['options'] .= '</ul>
                     </div>';
                 // data for product details by one click
                 if($product->tax_id)
