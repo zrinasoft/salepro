@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Supplier;
-use Illuminate\Validation\Rule;
-use Auth;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 use App\Mail\UserNotification;
+use App\Models\Supplier;
+use Auth;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
+use Spatie\Permission\Models\Role;
 
 class SupplierController extends Controller
 {
@@ -56,7 +55,7 @@ class SupplierController extends Controller
             ],
             'image' => 'image|mimes:jpg,jpeg,png,gif|max:100000',
         ]);
-        
+
         $lims_supplier_data = $request->except('image');
         $lims_supplier_data['is_active'] = true;
         $image = $request->image;
@@ -196,9 +195,9 @@ class SupplierController extends Controller
                 }
                 catch(\Excetion $e){
                     $message = 'Supplier imported successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-                }   
+                }
             }
         }
-        return redirect('supplier')->with('message', $message); 
+        return redirect('supplier')->with('message', $message);
     }
 }

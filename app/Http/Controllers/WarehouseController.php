@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
-use App\Warehouse;
 use Illuminate\Validation\Rule;
-use Keygen;
 
 class WarehouseController extends Controller
 {
@@ -37,7 +36,7 @@ class WarehouseController extends Controller
         $lims_warehouse_data = Warehouse::findOrFail($id);
         return $lims_warehouse_data;
     }
-   
+
     public function update(Request $request, $id)
     {
         $this->validate($request, [

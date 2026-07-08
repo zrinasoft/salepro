@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Warehouse;
-use App\Brand;
-use App\Category;
-use App\Product;
-use DB;
-use App\StockCount;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\StockCount;
+use App\Models\Warehouse;
 use Auth;
+use DB;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 
 class StockCountController extends Controller
 {
@@ -111,7 +110,7 @@ class StockCountController extends Controller
                 $product[] = $current_line[0].' ['.$current_line[1].']';
                 $expected[] = $current_line[2];
                 $product_data = Product::where('code', $current_line[1])->first();
-                
+
                 if($current_line[3]){
                     $difference[] = $temp_dif = $current_line[3] - $current_line[2];
                     $counted[] = $current_line[3];
@@ -162,7 +161,7 @@ class StockCountController extends Controller
 
                 if($temp_qty < 0){
                     $qty[] = $temp_qty * (-1);
-                    $action[] = '-';  
+                    $action[] = '-';
                 }
                 else{
                     $qty[] = $temp_qty;

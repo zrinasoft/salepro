@@ -2,16 +2,16 @@
 @section('content')
 
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 @if(session()->has('message1'))
-        <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message1') }}</div> 
+        <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message1') }}</div>
 @endif
 @if(session()->has('message2'))
-        <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message2') }}</div> 
+        <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message2') }}</div>
 @endif
 @if(session()->has('message3'))
-        <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message3') }}</div> 
+        <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message3') }}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -23,7 +23,9 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => ['user.profileUpdate', Auth::id()], 'method' => 'put']) !!}
+                        <form action="{{ route('user.profileUpdate', [Auth::id()]) }}" method="POST">
+@csrf
+@method('PUT')
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -57,7 +59,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>
@@ -68,7 +70,9 @@
                         <h4>{{trans('file.Change Password')}}</h4>
                     </div>
                     <div class="card-body">
-                        {!! Form::open(['route' => ['user.password', Auth::id()], 'method' => 'put']) !!}
+                        <form action="{{ route('user.password', [Auth::id()]) }}" method="POST">
+@csrf
+@method('PUT')
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -92,7 +96,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>
@@ -105,7 +109,7 @@
     $("ul#setting").addClass("show");
     $("ul#setting #user-menu").addClass("active");
 
-    
+
 
     $('#confirm_pass').on('input', function(){
 
@@ -113,7 +117,7 @@
             $("#divCheckPasswordMatch").html("Password doesn't match!");
         else
             $("#divCheckPasswordMatch").html("Password matches!");
-         
+
     });
 </script>
 @endsection

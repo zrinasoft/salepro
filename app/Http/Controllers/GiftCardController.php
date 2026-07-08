@@ -2,18 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Customer;
-use App\User;
-use App\GiftCard;
-use App\GiftCardRecharge;
-use Keygen;
-use Auth;
-use Illuminate\Validation\Rule;
 use App\Mail\UserNotification;
+use App\Models\Customer;
+use App\Models\GiftCard;
+use App\Models\GiftCardRecharge;
+use App\Models\User;
+use Auth;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
+use Keygen;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 
 class GiftCardController extends Controller
 {
@@ -147,7 +146,7 @@ class GiftCardController extends Controller
             $lims_customer_data = Customer::find($lims_gift_card_data->customer_id);
         else
             $lims_customer_data = User::find($lims_gift_card_data->user_id);
-        
+
         $lims_gift_card_data->amount += $data['amount'];
         $lims_gift_card_data->save();
         GiftCardRecharge::create($data);
@@ -165,7 +164,7 @@ class GiftCardController extends Controller
             }
             catch(\Exception $e){
                 $message = 'GiftCard recharged successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-            }  
+            }
         }
         return redirect('gift_cards')->with('message', $message);
     }

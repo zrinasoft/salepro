@@ -4,10 +4,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('code') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -40,11 +40,13 @@
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li><button type="button" data-id="{{$expense_category->id}}" class="open-Editexpense_categoryDialog btn btn-link" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['expense_categories.destroy', $expense_category->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('expense_categories.destroy', [$expense_category->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -58,7 +60,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! Form::open(['route' => 'expense_categories.store', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('expense_categories.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Expense Category')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -68,7 +71,7 @@
             <div class="form-group">
                 <label>{{trans('file.Code')}} *</label>
                 <div class="input-group">
-                    {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => 'Type expense category code...'))}}
+                    <input type="text" name="code" required="required" class="form-control" placeholder="Type expense category code...">
                     <div class="input-group-append">
                         <button id="genbutton" type="button" class="btn btn-default">{{trans('file.Generate')}}</button>
                     </div>
@@ -76,14 +79,14 @@
             </div>
             <div class="form-group">
                 <label>{{trans('file.name')}} *</label>
-                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => 'Type expense category name...'))}}
+                <input type="text" name="name" required="required" class="form-control" placeholder="Type expense category name...">
             </div>
-            <input type="hidden" name="is_active" value="1">          
-            <div class="form-group">       
+            <input type="hidden" name="is_active" value="1">
+            <div class="form-group">
               <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </div>
         </div>
-        {{ Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -91,7 +94,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-        {{ Form::open(['route' => ['expense_categories.update', 1], 'method' => 'PUT', 'files' => true] ) }}
+        <form action="{{ route('expense_categories.update', [1]) }}" method="POST" enctype="multipart/form-data">
+@csrf
+@method('PUT')
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Update Expense Category')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -100,18 +105,18 @@
         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
             <div class="form-group">
                 <label>{{trans('file.Code')}} *</label>
-                {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => 'Type expense category code...'))}}
+                <input type="text" name="code" required="required" class="form-control" placeholder="Type expense category code...">
             </div>
             <div class="form-group">
                 <label>{{trans('file.name')}} *</label>
-                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => 'Type expense category name...'))}}
+                <input type="text" name="name" required="required" class="form-control" placeholder="Type expense category name...">
             </div>
         <input type="hidden" name="expense_category_id">
-        <div class="form-group">       
+        <div class="form-group">
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
           </div>
         </div>
-      {{ Form::close() }}
+      </form>
     </div>
   </div>
 </div>
@@ -119,7 +124,8 @@
 <div id="importExpenseCategory" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! Form::open(['route' => 'expense_category.import', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('expense_category.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Import Expense Category')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -132,7 +138,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -144,7 +150,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
-        {{ Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -157,7 +163,7 @@
 
     var expense_category_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -264,7 +270,7 @@ function confirmDelete() {
                         body: function ( data, row, column, node ) {
                             if (column === 0 && (data.indexOf('<img src=') !== -1)) {
                                 var regex = /<img.*?src=['"](.*?)['"]/;
-                                data = regex.exec(data)[1];                 
+                                data = regex.exec(data)[1];
                             }
                             return data;
                         }

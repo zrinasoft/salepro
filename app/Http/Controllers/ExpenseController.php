@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Expense;
-use App\Account;
-use App\CashRegister;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
+use App\Models\Account;
+use App\Models\CashRegister;
+use App\Models\Expense;
 use Auth;
 use DB;
+use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 
 class ExpenseController extends Controller
 {

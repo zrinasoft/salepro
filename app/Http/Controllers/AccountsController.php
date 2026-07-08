@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Account;
-use App\Payment;
-use App\Returns;
-use App\ReturnPurchase;
-use App\Expense;
-use App\Payroll;
-use App\MoneyTransfer;
+use App\Models\Account;
+use App\Models\Expense;
+use App\Models\MoneyTransfer;
+use App\Models\Payment;
+use App\Models\Payroll;
+use App\Models\ReturnPurchase;
+use App\Models\Returns;
+use Auth;
 use DB;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Auth;
 
 
 class AccountsController extends Controller
@@ -139,7 +138,7 @@ class AccountsController extends Controller
         $payroll_list = [];
         $recieved_money_transfer_list = [];
         $sent_money_transfer_list = [];
-        
+
         if($data['type'] == '0' || $data['type'] == '2') {
             $credit_list = Payment::whereNotNull('sale_id')->where('account_id', $data['account_id'])->whereDate('created_at', '>=' , $data['start_date'])->whereDate('created_at', '<=' , $data['end_date'])->get();
 

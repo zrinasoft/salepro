@@ -4,10 +4,10 @@
 <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('name') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -39,11 +39,13 @@
                                     <button type="button" data-id="{{$department->id}}" data-name="{{$department->name}}" class="edit-btn btn btn-link" data-toggle="modal" data-target="#editModal" ><i class="dripicons-document-edit"></i>  {{trans('file.edit')}}</button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['departments.destroy', $department->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('departments.destroy', [$department->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
-                                  <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button> 
+                                  <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -58,7 +60,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! Form::open(['route' => 'departments.store', 'method' => 'post']) !!}
+        <form action="{{ route('departments.store') }}" method="POST">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Department')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -68,14 +71,14 @@
           <form>
             <div class="form-group">
                 <label>{{trans('file.name')}} *</label>
-                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => 'Type department name...'))}}
-            </div>               
-            <div class="form-group">       
+                <input type="text" name="name" required="required" class="form-control" placeholder="Type department name...">
+            </div>
+            <div class="form-group">
               <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             </div>
           </form>
         </div>
-        {{ Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -83,7 +86,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
   <div role="document" class="modal-dialog">
     <div class="modal-content">
-        {{ Form::open(['route' => ['departments.update', 1], 'method' => 'PUT'] ) }}
+        <form action="{{ route('departments.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
       <div class="modal-header">
         <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Update Department')}}</h5>
         <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -92,14 +97,14 @@
         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
             <div class="form-group">
                 <label>{{trans('file.name')}} *</label>
-                {{Form::text('name',null, array('required' => 'required', 'class' => 'form-control'))}}
+                <input type="text" name="name" required="required" class="form-control">
             </div>
             <input type="hidden" name="department_id">
-            <div class="form-group">       
+            <div class="form-group">
                 <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
               </div>
             </div>
-      {{ Form::close() }}
+      </form>
     </div>
   </div>
 </div>
@@ -111,7 +116,7 @@
 
     var department_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

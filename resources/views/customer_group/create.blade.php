@@ -5,10 +5,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('name') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -44,11 +44,13 @@
                                     </button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['customer_group.destroy', $customer_group->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('customer_group.destroy', [$customer_group->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -62,7 +64,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 <div role="document" class="modal-dialog">
   <div class="modal-content">
-    {!! Form::open(['route' => 'customer_group.store', 'method' => 'post']) !!}
+    <form action="{{ route('customer_group.store') }}" method="POST">
+@csrf
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Customer Group')}}</h5>
       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -74,17 +77,17 @@
           <label>{{trans('file.name')}} *</label>
           <input type="text" name="name" required="required" class="form-control">
         </div>
-        <div class="form-group">       
+        <div class="form-group">
           <label>{{trans('file.Percentage')}}(%) *</label>
           <input type="text" name="percentage" required="required" class="form-control">
-        </div>                
-        <div class="form-group">       
+        </div>
+        <div class="form-group">
           <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
       </form>
     </div>
 
-    {{ Form::close() }}
+    </form>
   </div>
 </div>
 </div>
@@ -92,7 +95,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 <div role="document" class="modal-dialog">
   <div class="modal-content">
-    {!! Form::open(['route' => ['customer_group.update',1], 'method' => 'put']) !!}
+    <form action="{{ route('customer_group.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Update Customer Group')}}</h5>
       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -104,15 +109,15 @@
           <label>{{trans('file.name')}} *</label>
           <input type="text" name="name" required="required" class="form-control">
         </div>
-        <div class="form-group">       
+        <div class="form-group">
           <label>{{trans('file.Percentage')}}(%) *</label>
           <input type="text" name="percentage" required="required" class="form-control">
-        </div>                
-        <div class="form-group">       
+        </div>
+        <div class="form-group">
           <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
     </div>
-    {{ Form::close() }}
+    </form>
   </div>
 </div>
 </div>
@@ -120,7 +125,8 @@
 <div id="importcustomer_group" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 <div role="document" class="modal-dialog">
   <div class="modal-content">
-    {!! Form::open(['route' => 'customer_group.import', 'method' => 'post', 'files' => true]) !!}
+    <form action="{{ route('customer_group.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Import Customer Group')}}</h5>
       <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -132,7 +138,7 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label>{{trans('file.Upload CSV File')}} *</label>
-                    {{Form::file('file', array('class' => 'form-control','required'))}}
+                    <input type="file" name="file" class="form-control" required>
                 </div>
             </div>
             <div class="col-md-6">
@@ -145,7 +151,7 @@
 
         <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
     </div>
-    {{ Form::close() }}
+    </form>
   </div>
 </div>
 </div>
@@ -157,7 +163,7 @@
 
     var customer_group_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -171,7 +177,7 @@
       return false;
   }
     $(document).ready(function() {
-        
+
         $(document).on('click', '.open-EditCustomerGroupDialog', function() {
             var url = "customer_group/"
             var id = $(this).data('id').toString();
@@ -292,7 +298,7 @@
     $( "#select_all" ).on( "change", function() {
         if ($(this).is(':checked')) {
             $("tbody input[type='checkbox']").prop('checked', true);
-        } 
+        }
         else {
             $("tbody input[type='checkbox']").prop('checked', false);
         }

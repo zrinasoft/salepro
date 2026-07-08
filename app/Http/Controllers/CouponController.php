@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Coupon;
+use App\Models\Coupon;
 use Auth;
+use Illuminate\Http\Request;
 use Keygen;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 
 class CouponController extends Controller
 {

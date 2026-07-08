@@ -9,7 +9,8 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => 'employees.store', 'method' => 'post', 'files' => true]) !!}
+                        <form action="{{ route('employees.store') }}" method="POST" enctype="multipart/form-data">
+@csrf
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -110,7 +111,7 @@
                                 </div>
                             </div>
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>

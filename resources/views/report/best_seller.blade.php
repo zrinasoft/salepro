@@ -2,7 +2,8 @@
 <div class="container-fluid">
 	<div class="row">
 		<div class="col-md-12">
-			{{ Form::open(['route' => 'report.bestSellerByWarehouse', 'method' => 'post', 'id' => 'report-form']) }}
+			<form action="{{ route('report.bestSellerByWarehouse') }}" method="POST" id="report-form">
+@csrf
 			<input type="hidden" name="warehouse_id_hidden" value="{{$warehouse_id}}">
             <h4 class="text-center mt-3">{{trans('file.Best Seller')}} {{trans('file.From')}} {{$start_month.' - '.date("F Y")}} &nbsp;&nbsp;
             <select class="selectpicker" id="warehouse_id" name="warehouse_id">
@@ -12,7 +13,7 @@
 				@endforeach
 			</select>
             </h4>
-            {{ Form::close() }}
+            </form>
             <div class="card-body">
             	@php
             		if($general_setting->theme == 'default.css'){

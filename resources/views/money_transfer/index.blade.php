@@ -1,9 +1,9 @@
 @extends('layout.main') @section('content')
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -41,11 +41,13 @@
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li><button type="button" id="edit-btn" data-id="{{$money_transfer->id}}" data-from_id="{{$money_transfer->from_account_id}}" data-to_id="{{$money_transfer->to_account_id}}" data-amount="{{$money_transfer->amount}}"  class=" btn btn-link" data-toggle="modal" data-target="#edit-money-transfer-modal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['money-transfers.destroy', $money_transfer->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('money-transfers.destroy', [$money_transfer->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -75,7 +77,8 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => 'money-transfers.store', 'method' => 'post']) !!}
+                <form action="{{ route('money-transfers.store') }}" method="POST">
+@csrf
                   <div class="row">
                       <div class="col-md-6 form-group">
                           <label> {{trans('file.From Account')}} *</label>
@@ -93,7 +96,7 @@
                           @endforeach
                           </select>
                       </div>
-                      
+
                       <div class="col-md-6 form-group">
                           <label>{{trans('file.Amount')}} *</label>
                           <input type="number" name="amount" class="form-control" step="any" required>
@@ -102,7 +105,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -118,7 +121,9 @@
             </div>
             <div class="modal-body">
                 <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => ['money-transfers.update', 1], 'method' => 'put']) !!}
+                <form action="{{ route('money-transfers.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
                   <div class="row">
                         <input type="hidden" name="id">
                       <div class="col-md-6 form-group">
@@ -137,7 +142,7 @@
                           @endforeach
                           </select>
                       </div>
-                      
+
                       <div class="col-md-6 form-group">
                           <label>{{trans('file.Amount')}} *</label>
                           <input type="number" name="amount" class="form-control" step="any" required>
@@ -146,7 +151,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -161,8 +166,8 @@
 
     var money_transfer_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
-    
+
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

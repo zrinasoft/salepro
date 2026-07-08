@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CustomerGroup;
+use Auth;
 use Illuminate\Http\Request;
-use App\CustomerGroup;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Auth;
 
 class CustomerGroupController extends Controller
 {
@@ -99,7 +98,7 @@ class CustomerGroupController extends Controller
            $customer_group->save();
         }
         return redirect('customer_group')->with('message', 'Customer Group imported successfully');
-        
+
     }
 
     public function exportCustomerGroup(Request $request)
@@ -110,15 +109,15 @@ class CustomerGroupController extends Controller
             if($customer_group > 0) {
                 $data = CustomerGroup::where('id', $customer_group)->first();
                 $csvData[]=$data->name. ',' . $data->percentage;
-            }   
-        }        
+            }
+        }
         $filename="customer_group- " .date('d-m-Y').".csv";
         $file_path=public_path().'/downloads/'.$filename;
-        $file_url=url('/').'/downloads/'.$filename;   
+        $file_url=url('/').'/downloads/'.$filename;
         $file = fopen($file_path,"w+");
         foreach ($csvData as $exp_data){
           fputcsv($file,explode(',',$exp_data));
-        }   
+        }
         fclose($file);
         return $file_url;
     }

@@ -2,7 +2,8 @@
 @section('content')
 <section>
 	<h3 class="text-center">{{trans('file.Summary Report')}}</h3>
-	{!! Form::open(['route' => 'report.profitLoss', 'method' => 'post']) !!}
+	<form action="{{ route('report.profitLoss') }}" method="POST">
+@csrf
 	<div class="col-md-6 offset-md-3 mt-4">
         <div class="form-group row">
             <label class="d-tc mt-2"><strong>{{trans('file.Choose Your Date')}}</strong> &nbsp;</label>
@@ -16,9 +17,9 @@
                     </div>
                 </div>
             </div>
-        </div> 
+        </div>
     </div>
-	{{Form::close()}}
+	</form>
 	<div class="container-fluid">
 		<div class="row mt-4">
 			<div class="col-md-3">

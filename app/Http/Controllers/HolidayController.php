@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Holiday;
+use App\Models\Holiday;
 use Auth;
-use User;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Spatie\Permission\Models\Role;
+use User;
 
 class HolidayController extends Controller
 {
@@ -40,7 +39,7 @@ class HolidayController extends Controller
             'user_id'     => Auth::id(),
             'note'        => $request->input('note')
         ];
-        
+
         $role = Role::find(Auth::user()->role_id);
         if($role->hasPermissionTo('holiday')) {
             $data['is_approved'] = true;
@@ -62,10 +61,10 @@ class HolidayController extends Controller
         $holiday = Holiday::find($id);
         $holiday->is_approved = true;
         $holiday->save();
-        
+
         $mail_data['name'] = $holiday->user->name;
         $mail_data['email'] = $holiday->user->email;
-        
+
         try {
             Mail::send( 'mail.holiday_approve', $mail_data, function( $message ) use ($mail_data)
             {
@@ -94,7 +93,7 @@ class HolidayController extends Controller
                     ['user_id', Auth::id()]
                 ])->first();
             if($holiday_found) {
-                $general_setting = \App\GeneralSetting::select('date_format')->latest()->first();
+                $general_setting = \App\Models\GeneralSetting::select('date_format')->latest()->first();
                 $holidays[$start] = date($general_setting->date_format, strtotime($holiday_found->from_date)).' '.trans("file.To").' '.date($general_setting->date_format, strtotime($holiday_found->to_date));
             }
             else {

@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\CustomerGroup;
-use App\Customer;
-use App\Deposit;
-use App\User;
-use Illuminate\Validation\Rule;
-use Auth;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 use App\Mail\UserNotification;
+use App\Models\Customer;
+use App\Models\CustomerGroup;
+use App\Models\Deposit;
+use App\Models\User;
+use Auth;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
+use Spatie\Permission\Models\Role;
 
 class CustomerController extends Controller
 {
@@ -84,9 +83,9 @@ class CustomerController extends Controller
         else {
             $message = 'Customer created successfully';
         }
-        
+
         $lims_customer_data['name'] = $lims_customer_data['customer_name'];
-        
+
         if($lims_customer_data['email']) {
             try{
                 Mail::send( 'mail.customer_create', $lims_customer_data, function( $message ) use ($lims_customer_data)
@@ -96,7 +95,7 @@ class CustomerController extends Controller
             }
             catch(\Exception $e){
                 $message = 'Customer created successfully. Please setup your <a href="setting/mail_setting">mail setting</a> to send mail.';
-            }   
+            }
         }
 
         Customer::create($lims_customer_data);
@@ -161,7 +160,7 @@ class CustomerController extends Controller
         else {
             $message = 'Customer updated successfully';
         }
-        
+
         $input['name'] = $input['customer_name'];
         $lims_customer_data->update($input);
         return redirect('customer')->with('edit_message', $message);

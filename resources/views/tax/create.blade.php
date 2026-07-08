@@ -9,10 +9,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('rate') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -48,11 +48,13 @@
                                 </button>
                                 </li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['tax.destroy', $tax->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('tax.destroy', [$tax->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -66,7 +68,8 @@
 <div id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
         <div class="modal-content">
-            {!! Form::open(['route' => 'tax.store', 'method' => 'post']) !!}
+            <form action="{{ route('tax.store') }}" method="POST">
+@csrf
             <div class="modal-header">
                 <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Add Tax')}}</h5>
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -76,16 +79,16 @@
                 <form>
                     <div class="form-group">
                     <label>{{trans('file.Tax Name')}} *</label>
-                    {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control'))}}
+                    <input type="text" name="name" required="required" class="form-control">
                     </div>
                     <div class="form-group">
                         <label>{{trans('file.Rate')}}(%) *</label>
-                        {{Form::number('rate',null,array('required' => 'required', 'class' => 'form-control', 'step' => 'any'))}}
+                        <input type="number" name="rate" required="required" class="form-control" step="any">
                     </div>
                     <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
             	</form>
         	</div>
-        {{ Form::close() }}
+        </form>
     	</div>
 	</div>
 </div>
@@ -93,7 +96,9 @@
 <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
 	<div role="document" class="modal-dialog">
 		  <div class="modal-content">
-		    {!! Form::open(['route' => ['tax.update',1], 'method' => 'put']) !!}
+		    <form action="{{ route('tax.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
 		    <div class="modal-header">
 		      <h5 id="exampleModalLabel" class="modal-title"> {{trans('file.Update Tax')}}</h5>
 		      <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -104,16 +109,16 @@
 		            <input type="hidden" name="tax_id">
 		            <div class="form-group">
 		                <label>{{trans('file.Tax Name')}} *</label>
-		                {{Form::text('name',null,array('required' => 'required', 'class' => 'form-control'))}}
+		                <input type="text" name="name" required="required" class="form-control">
 		            </div>
 		            <div class="form-group">
 		                <label>{{trans('file.Rate')}}(%) *</label>
-		                {{Form::number('rate',null,array('required' => 'required', 'class' => 'form-control', 'step' => 'any'))}}
+		                <input type="number" name="rate" required="required" class="form-control" step="any">
 		            </div>
 		            <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
 		        </form>
 		    </div>
-		    {{ Form::close() }}
+		    </form>
 		  </div>
 	</div>
 </div>
@@ -121,7 +126,8 @@
 <div id="importTax" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
     <div role="document" class="modal-dialog">
       <div class="modal-content">
-        {!! Form::open(['route' => 'tax.import', 'method' => 'post', 'files' => true]) !!}
+        <form action="{{ route('tax.import') }}" method="POST" enctype="multipart/form-data">
+@csrf
         <div class="modal-header">
           <h5 id="exampleModalLabel" class="modal-title">{{trans('file.Import Tax')}}</h5>
           <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
@@ -134,7 +140,7 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>{{trans('file.Upload CSV File')}} *</label>
-                        {{Form::file('file', array('class' => 'form-control','required'))}}
+                        <input type="file" name="file" class="form-control" required>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -146,7 +152,7 @@
             </div>
             <input type="submit" value="{{trans('file.submit')}}" class="btn btn-primary">
         </div>
-        {{ Form::close() }}
+        </form>
       </div>
     </div>
 </div>
@@ -158,7 +164,7 @@
 
     var tax_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

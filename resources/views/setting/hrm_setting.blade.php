@@ -1,10 +1,10 @@
 @extends('layout.main') @section('content')
 
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('message') }}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 <section class="forms">
     <div class="container-fluid">
@@ -16,7 +16,8 @@
                     </div>
                     <div class="card-body">
                         <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                        {!! Form::open(['route' => 'setting.hrmStore', 'files' => true, 'method' => 'post']) !!}
+                        <form action="{{ route('setting.hrmStore') }}" method="POST" enctype="multipart/form-data">
+@csrf
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -32,9 +33,9 @@
                                 </div>
                                 <div class="col-md-6 form-group">
                                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
-                                </div>             
+                                </div>
                             </div>
-                        {!! Form::close() !!}
+                        </form>
                     </div>
                 </div>
             </div>
@@ -49,7 +50,7 @@
 
     $('#checkin, #checkout').timepicker({
         'step': 15,
-        
+
     });
 </script>
 @endsection

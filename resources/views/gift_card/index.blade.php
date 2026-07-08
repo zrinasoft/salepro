@@ -4,10 +4,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('card_no') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -31,7 +31,7 @@
             </thead>
             <tbody>
                 @foreach($lims_gift_card_all as $key=>$gift_card)
-                <?php 
+                <?php
                     $created_by = DB::table('users')->find($gift_card->created_by);
                 ?>
                 <tr data-id="{{$gift_card->id}}">
@@ -68,11 +68,13 @@
                                 <li><button type="button" data-id="{{$gift_card->id}}" class="open-Edit_gift_card_Dialog btn btn-link" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
                                 <li><button type="button" data-id="{{$gift_card->id}}" class="recharge btn btn-link" data-toggle="modal" data-target="#rechargeModal"><i class="fa fa-money"></i> {{trans('file.Recharge')}}</button></li>
                                 <li class="divider"></li>
-                                {{ Form::open(['route' => ['gift_cards.destroy', $gift_card->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('gift_cards.destroy', [$gift_card->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -134,14 +136,15 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => 'gift_cards.store', 'method' => 'post']) !!}
-                <?php 
+                <form action="{{ route('gift_cards.store') }}" method="POST">
+@csrf
+                <?php
                   $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
                 ?>
                   <div class="form-group">
                       <label>{{trans('file.Card No')}} *</label>
                       <div class="input-group">
-                          {{Form::text('card_no',null,array('required' => 'required', 'class' => 'form-control'))}}
+                          <input type="text" name="card_no" required="required" class="form-control">
                           <div class="input-group-append">
                               <button type="button" class="btn btn-default genbutton">{{trans('file.Generate')}}</button>
                           </div>
@@ -178,7 +181,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -193,15 +196,17 @@
           </div>
           <div class="modal-body">
             <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-              {!! Form::open(['route' => ['gift_cards.update', 1], 'method' => 'put']) !!}
-              <?php 
+              <form action="{{ route('gift_cards.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
+              <?php
                 $lims_warehouse_list = DB::table('warehouses')->where('is_active', true)->get();
               ?>
                 <div class="form-group">
                     <input type="hidden" name="gift_card_id">
                     <label>{{trans('file.Card No')}} *</label>
                     <div class="input-group">
-                        {{Form::text('card_no_edit',null,array('required' => 'required', 'class' => 'form-control'))}}
+                        <input type="text" name="card_no_edit" required="required" class="form-control">
                         <div class="input-group-append">
                             <button type="button" class="btn btn-default genbutton">{{trans('file.Generate')}}</button>
                         </div>
@@ -238,7 +243,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-              {{ Form::close() }}
+              </form>
           </div>
       </div>
   </div>
@@ -253,7 +258,8 @@
           </div>
           <div class="modal-body">
             <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-              {!! Form::open(['route' => ['gift_cards.recharge', 1], 'method' => 'post']) !!}
+              <form action="{{ route('gift_cards.recharge', [1]) }}" method="POST">
+@csrf
                 <div class="form-group">
                     <input type="hidden" name="gift_card_id">
                     <label>{{trans('file.Amount')}} *</label>
@@ -262,7 +268,7 @@
                 <div class="form-group">
                     <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                 </div>
-              {{ Form::close() }}
+              </form>
           </div>
       </div>
   </div>
@@ -276,7 +282,7 @@
 
     var gift_card_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -316,7 +322,7 @@
             $(".customer_list").hide();
             $("select[name='user_id']").prop('required',true);
             $("select[name='customer_id']").prop('required',false);
-        } 
+        }
         else {
             $(".user_list").hide();
             $(".customer_list").show();
@@ -344,14 +350,14 @@
           var divToPrint=document.getElementById('viewModal');
           var newWin=window.open('','Print-Window');
           newWin.document.open();
-          newWin.document.write('<link rel="stylesheet" href="<?php echo asset('public/vendor/bootstrap/css/bootstrap.min.css') ?>" type="text/css"><style type="text/css">@media print {.modal-dialog { max-width: 1000px;} }</style><body onload="window.print()">'+divToPrint.innerHTML+'</body>');
+          newWin.document.write('<link rel="stylesheet" href="<?php echo asset('/vendor/bootstrap/css/bootstrap.min.css') ?>" type="text/css"><style type="text/css">@media print {.modal-dialog { max-width: 1000px;} }</style><body onload="window.print()">'+divToPrint.innerHTML+'</body>');
           newWin.document.close();
           setTimeout(function(){newWin.close();},10);
     });
 
     $(document).on("click", '#gift_card-modal .genbutton', function(){
       $.get('gift_cards/gencode', function(data){
-        $("input[name='card_no']").val(data);      
+        $("input[name='card_no']").val(data);
       });
     });
 
@@ -388,7 +394,7 @@
                   $(".user_list_edit").hide();
                   $(".customer_list_edit").show();
                 }
-                
+
                 $("input[name='expired_date_edit']").val(data['expired_date']);
                 $('.selectpicker').selectpicker('refresh');
             });

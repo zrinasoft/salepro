@@ -1,0 +1,40 @@
+networks:
+  salepro_default:
+    driver: bridge
+
+services:
+  app:
+    build:
+      context: "./docker"
+      dockerfile: Dockerfile
+    container_name: app_container
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - salepro_default
+    command: sh -c "chown -R www-data:www-data storage bootstrap/cache public/images && php-fpm"
+
+  nginx:
+    image: nginx
+    container_name: nginx_container
+    ports:
+      - "9090:80"
+    volumes:
+      - ./:/var/www/html
+      - ./nginx:/etc/nginx/conf.d/
+    networks:
+      - salepro_default
+
+  mysql:
+    image: mysql
+    container_name: mysql_container
+    ports:
+      - "3307:3306"
+    environment:
+      - "MYSQL_ROOT_PASSWORD=root"
+      - "MYSQL_DATABASE=pos"
+    networks:
+      - salepro_default
+    volumes:
+      - ".mysql:/var/lib/mysql"
+      - "./database/source/dummy:/docker-entrypoint-initdb.d"

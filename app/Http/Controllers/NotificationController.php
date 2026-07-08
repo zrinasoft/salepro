@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\User;
+use App\Models\User;
 use App\Notifications\SendNotification;
 use Auth;
+use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {

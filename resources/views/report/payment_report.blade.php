@@ -6,7 +6,8 @@
             <div class="card-header mt-2">
                 <h3 class="text-center">{{trans('file.Payment Report')}}</h3>
             </div>
-            {!! Form::open(['route' => 'report.paymentByDate', 'method' => 'post']) !!}
+            <form action="{{ route('report.paymentByDate') }}" method="POST">
+@csrf
             <div class="col-md-6 offset-md-3 mt-3 mb-3">
                 <div class="form-group row">
                     <label class="d-tc mt-2"><strong>{{trans('file.Choose Your Date')}}</strong> &nbsp;</label>
@@ -20,9 +21,9 @@
                             </div>
                         </div>
                     </div>
-                </div> 
+                </div>
             </div>
-            {!! Form::close() !!}
+            </form>
         </div>
     </div>
     <div class="table-responsive mb-4">
@@ -41,7 +42,7 @@
             </thead>
             <tbody>
                 @foreach($lims_payment_data as $payment)
-                <?php 
+                <?php
                     $sale = DB::table('sales')->find($payment->sale_id);
                     $purchase = DB::table('purchases')->find($payment->purchase_id);
                     $user = DB::table('users')->find($payment->user_id);

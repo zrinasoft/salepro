@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tax;
+use Auth;
 use Illuminate\Http\Request;
-use App\Tax;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Auth;
 
 class TaxController extends Controller
 {
@@ -75,7 +74,7 @@ class TaxController extends Controller
     }
 
     public function importTax(Request $request)
-    {  
+    {
         //get file
         $upload=$request->file('file');
         $ext = pathinfo($upload->getClientOriginalName(), PATHINFO_EXTENSION);

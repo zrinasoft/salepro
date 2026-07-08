@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Unit;
+use Auth;
 use Illuminate\Http\Request;
-use App\Unit;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Auth;
 
 class UnitController extends Controller
 {
@@ -88,7 +87,7 @@ class UnitController extends Controller
     }
 
     public function importUnit(Request $request)
-    {  
+    {
         //get file
         $filename =  $request->file->getClientOriginalName();
         $upload=$request->file('file');
@@ -129,12 +128,12 @@ class UnitController extends Controller
                 $unit->operator = $data['operator'];
             if($data['operationvalue'] == null)
                 $unit->operation_value = 1;
-            else 
+            else
                 $unit->operation_value = $data['operationvalue'];
             $unit->save();
         }
         return redirect('unit')->with('message', 'Unit imported successfully');
-        
+
     }
 
     public function deleteBySelection(Request $request)

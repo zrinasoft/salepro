@@ -4,10 +4,10 @@
     <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ $errors->first('coupon_no') }}</div>
 @endif
 @if(session()->has('message'))
-  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div> 
+  <div class="alert alert-success alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{!! session()->get('message') !!}</div>
 @endif
 @if(session()->has('not_permitted'))
-  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div> 
+  <div class="alert alert-danger alert-dismissible text-center"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>{{ session()->get('not_permitted') }}</div>
 @endif
 
 <section>
@@ -32,7 +32,7 @@
             </thead>
             <tbody>
                 @foreach($lims_coupon_all as $key=>$coupon)
-                <?php 
+                <?php
                     $created_by = DB::table('users')->find($coupon->user_id);
                 ?>
                 <tr data-id="{{$coupon->id}}">
@@ -69,11 +69,13 @@
                             </button>
                             <ul class="dropdown-menu edit-options dropdown-menu-right dropdown-default" user="menu">
                                 <li><button type="button" data-id="{{$coupon->id}}" data-code="{{$coupon->code}}" data-type="{{$coupon->type}}" data-amount="{{$coupon->amount}}" data-minimum_amount="{{$coupon->minimum_amount}}" data-quantity="{{$coupon->quantity}}" data-expired_date="{{$coupon->expired_date}}" class="edit-btn btn btn-link" data-toggle="modal" data-target="#editModal"><i class="dripicons-document-edit"></i> {{trans('file.edit')}}</button></li>
-                                {{ Form::open(['route' => ['coupons.destroy', $coupon->id], 'method' => 'DELETE'] ) }}
+                                <form action="{{ route('coupons.destroy', [$coupon->id]) }}" method="POST">
+@csrf
+@method('DELETE')
                                 <li>
                                     <button type="submit" class="btn btn-link" onclick="return confirmDelete()"><i class="dripicons-trash"></i> {{trans('file.delete')}}</button>
                                 </li>
-                                {{ Form::close() }}
+                                </form>
                             </ul>
                         </div>
                     </td>
@@ -105,12 +107,13 @@
             </div>
             <div class="modal-body">
               <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-                {!! Form::open(['route' => 'coupons.store', 'method' => 'post']) !!}
+                <form action="{{ route('coupons.store') }}" method="POST">
+@csrf
                   <div class="row">
                       <div class="col-md-6 form-group">
                           <label>{{trans('file.Coupon Code')}} *</label>
                           <div class="input-group">
-                              {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control'))}}
+                              <input type="text" name="code" required="required" class="form-control">
                               <div class="input-group-append">
                                   <button type="button" class="btn btn-default btn-sm genbutton">{{trans('file.Generate')}}</button>
                               </div>
@@ -148,7 +151,7 @@
                   <div class="form-group">
                       <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
                   </div>
-                {{ Form::close() }}
+                </form>
             </div>
         </div>
     </div>
@@ -163,13 +166,15 @@
           </div>
           <div class="modal-body">
             <p class="italic"><small>{{trans('file.The field labels marked with * are required input fields')}}.</small></p>
-              {!! Form::open(['route' => ['coupons.update', 1], 'method' => 'put']) !!}
+              <form action="{{ route('coupons.update', [1]) }}" method="POST">
+@csrf
+@method('PUT')
               <div class="row">
                 <div class="col-md-6 form-group">
                     <label>{{trans('file.Coupon')}} {{trans('file.Code')}} *</label>
                     <div class="input-group">
                         <input type="hidden" name="coupon_id">
-                        {{Form::text('code',null,array('required' => 'required', 'class' => 'form-control'))}}
+                        <input type="text" name="code" required="required" class="form-control">
                         <div class="input-group-append">
                             <button type="button" class="btn btn-default btn-sm genbutton">{{trans('file.Generate')}}</button>
                         </div>
@@ -207,7 +212,7 @@
               <div class="form-group">
                   <button type="submit" class="btn btn-primary">{{trans('file.submit')}}</button>
               </div>
-              {{ Form::close() }}
+              </form>
           </div>
       </div>
   </div>
@@ -221,7 +226,7 @@
 
     var coupon_id = [];
     var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
-    
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -236,7 +241,7 @@
           $("#create-modal .minimum-amount").show();
           $("#create-modal .minimum-amount").prop('required',true);
           $("#create-modal .icon-text").text('$');
-      } 
+      }
       else {
           $("#create-modal .minimum-amount").hide();
           $("#create-modal .minimum-amount").prop('required',false);
@@ -250,7 +255,7 @@
           $("#editModal .minimum-amount").show();
           $("#editModal .minimum-amount").prop('required',true);
           $("#editModal .icon-text").text('$');
-      } 
+      }
       else {
           $("#editModal .minimum-amount").hide();
           $("#editModal .minimum-amount").prop('required',false);
@@ -260,7 +265,7 @@
 
     $(document).on("click", '#create-modal .genbutton', function(){
       $.get('coupons/gencode', function(data){
-        $("input[name='code']").val(data);      
+        $("input[name='code']").val(data);
       });
     });
 
