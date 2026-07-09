@@ -1,8 +1,31 @@
+
 # Project Guide (SalePro)
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 SalePro is a POS / inventory-management / HRM web application. A single admin app covers: catalog (products, variants, batches, brands, categories, units, taxes), inventory across multiple warehouses, purchasing, sales, POS, quotations, sales/purchase returns, stock counts, transfers between warehouses, customers/suppliers, expenses & accounting, gift cards & coupons, and an HRM module (employees, attendance, payroll, holidays, departments). There is no public API surface — everything is server-rendered Blade behind auth.
+
+**Recent changes:** Read the latest 3-5 entries in `CHANGELOG.md` for context on recent work.
+
+## Changelog
+
+Update `CHANGELOG.md` after significant changes.
+
+```markdown
+### YYYY-MM-DD - Brief Title
+
+**Summary:** One-line description.
+
+**What prompted the change:**
+- Motivation or problem
+
+**Problem solved:**
+- What this enables
+```
+
+Keep entries compact (10-20 lines), focus on *why* not *what*.
+
+---
 
 ## Reality vs. the Boost block above
 
