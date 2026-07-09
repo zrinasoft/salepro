@@ -3,10 +3,19 @@
 | | |
 |---|---|
 | **Date** | 2026-07-09 |
-| **Status** | Open — awaiting decision on fix |
+| **Status** | ✅ Resolved (Option A applied 2026-07-09) — Option B deferred to future modernization |
 | **Severity** | High (all CSS/JS assets and product images 404) |
 | **Area** | Serving / asset URLs / file uploads |
 | **Affected** | `resources/views/**` (asset/url calls), `app/Http/Controllers/**` (file `->move()` calls) |
+
+> **Decision (2026-07-09):** We chose **Option A** (the `public/public` symlink)
+> as the immediate fix — zero code risk, works under both `php artisan serve`
+> and Docker/nginx. **Option B** (removing the `public/` convention across the
+> codebase) is deliberately **deferred** to a future modernization pass, ideally
+> bundled with the uploads-to-`storage/` migration
+> ([`2026-07-09-uploads-in-public-vs-storage.md`](./2026-07-09-uploads-in-public-vs-storage.md)).
+> Verified: `public/public → .` created; `GET /public/vendor/bootstrap/css/bootstrap.min.css`
+> now returns **200** (was 404).
 
 ---
 
@@ -166,11 +175,14 @@ the CWD fragility (fixes the fpm write problem).
 
 ## Recommendation
 
-1. **Now:** apply **Option A** (the symlink) to get the app fully working under
-   both `artisan serve` and Docker with zero code risk.
+1. ✅ **Done (2026-07-09):** applied **Option A** (the symlink) to get the app
+   fully working under both `artisan serve` and Docker with zero code risk.
+   Created via `cd public && ln -s . public`; verified the previously-404ing
+   asset URL now returns **200**.
 2. **Later (optional):** perform **Option B** as a deliberate, reviewed codemod
    to fully modernize. The symlink can stay harmlessly in place until then and
-   be removed once Option B is complete and verified.
+   be removed once Option B is complete and verified — ideally together with the
+   uploads-to-`storage/` migration in the related issue.
 
 ---
 
