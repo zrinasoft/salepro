@@ -10,10 +10,21 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/), 
 
 ## [Unreleased]
 
+### Fixed
+- **Asset & upload 404s** (unstyled app, broken images). After moving to
+  Laravel's standard `public/` document root, the legacy hardcoded `/public/…`
+  URL prefix resolved to the non-existent `public/public/…`. Fixed with a
+  self-referential `public/public → .` symlink so the prefix resolves under
+  both `php artisan serve` and Docker/nginx, with zero code changes.
+  See `docs/issues/2026-07-09-public-prefix-document-root-mismatch.md`.
+  *(Deferred: removing the `public/` convention codebase-wide — Option B.)*
+
 ### Added
 - Project guide in `CLAUDE.md` documenting architecture, conventions, and Docker/DB setup.
 - Laravel Boost tooling for AI-assisted development.
 - This `CHANGELOG.md`.
+- Issue write-ups under `docs/issues/` documenting the `/public/` document-root
+  mismatch and the uploads-in-`public/`-vs-`storage/` git-noise concern.
 
 ---
 
