@@ -98,6 +98,7 @@ Route::group(['middleware' => ['auth', 'active']], function() {
 	Route::post('importproduct', [ProductController::class, 'importProduct'])->name('product.import');
 	Route::post('exportproduct', [ProductController::class, 'exportProduct'])->name('product.export');
 	Route::get('products/print_barcode',[ProductController::class, 'printBarcode'])->name('product.printBarcode');
+	Route::get('products/print_list',[ProductController::class, 'printProductList'])->name('product.printList');
 
 	Route::get('products/lims_product_search', [ProductController::class, 'limsProductSearch'])->name('product.search');
 	Route::post('products/deletebyselection', [ProductController::class, 'deleteBySelection']);

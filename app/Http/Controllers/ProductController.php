@@ -565,6 +565,23 @@ class ProductController extends Controller
         return view('product.print_barcode', compact('lims_product_list_without_variant', 'lims_product_list_with_variant'));
     }
 
+    public function printProductList()
+    {
+        $role = Role::find(Auth::user()->role_id);
+        if($role->hasPermissionTo('products-index')) {
+            // Number of columns on the printed sheet. Change this single value to
+            // switch density (e.g. 3 -> 4); no template edits required.
+            $columns = 3;
+            $products = Product::where('is_active', true)
+                        ->select('id', 'name', 'code', 'qty')
+                        ->orderBy('name')
+                        ->get();
+            return view('product.print_list', compact('products', 'columns'));
+        }
+        else
+            return redirect()->back()->with('not_permitted', 'Sorry! You are not allowed to access this module');
+    }
+
     public function productWithoutVariant()
     {
         return Product::ActiveStandard()->select('id', 'name', 'code')

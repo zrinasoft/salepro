@@ -426,6 +426,29 @@
                     }
                 },
                 {
+                    text: '<i title="Print full stock list" class="fa fa-list-alt"></i>',
+                    action: function ( e, dt, node, config ) {
+                        // Print the full list through a hidden iframe so the dialog
+                        // overlays this page — no separate tab is left open. The
+                        // print view fires window.print() on load and removes the
+                        // iframe once the dialog is dismissed.
+                        var old = document.getElementById('full-list-print-frame');
+                        if (old) {
+                            old.remove();
+                        }
+                        var iframe = document.createElement('iframe');
+                        iframe.id = 'full-list-print-frame';
+                        iframe.style.position = 'fixed';
+                        iframe.style.width = '0';
+                        iframe.style.height = '0';
+                        iframe.style.border = '0';
+                        iframe.style.right = '0';
+                        iframe.style.bottom = '0';
+                        iframe.src = '{{ route('product.printList') }}';
+                        document.body.appendChild(iframe);
+                    }
+                },
+                {
                     text: '<i title="delete" class="dripicons-cross"></i>',
                     className: 'buttons-delete',
                     action: function ( e, dt, node, config ) {
