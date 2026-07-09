@@ -1,0 +1,375 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan · Print Full Product List</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, h1, h2, h3, h4, li, td, th, .badge) { overflow-wrap: anywhere; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  /* Mermaid: keep node labels wrapping inside their boxes (avoid foreignObject overflow) */
+  .mermaid svg { max-width: 100%; height: auto; }
+  .mermaid .nodeLabel, .mermaid .nodeLabel p { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.25; text-align: center; margin: 0; }
+  .mermaid foreignObject { overflow: visible; }
+
+  /* --- print-sheet mockup: represents the NEW printable page (no existing design system to match) --- */
+  .sheet {
+    background:#fff; color:#111; font-size:9px; line-height:1.35;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    padding:14px; border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,.15) inset;
+  }
+  .sheet-head { text-align:center; border-bottom:1.5px solid #111; padding-bottom:6px; margin-bottom:8px; }
+  .sheet-head .shop { font-size:13px; font-weight:800; letter-spacing:.3px; }
+  .sheet-head .meta { font-size:8px; color:#555; margin-top:2px; }
+  .sheet-cols { column-count:3; column-gap:14px; }
+  .sheet-row {
+    display:grid; grid-template-columns:auto 1fr auto; gap:5px; align-items:baseline;
+    padding:1.5px 0; border-bottom:.5px dotted #bbb; break-inside:avoid;
+  }
+  .sheet-row .c { font-family: ui-monospace, Menlo, monospace; color:#444; font-size:8px; }
+  .sheet-row .n { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sheet-row .q { font-weight:700; font-variant-numeric:tabular-nums; }
+  .sheet-colhdr { display:grid; grid-template-columns:auto 1fr auto; gap:5px; font-size:7.5px; font-weight:700; text-transform:uppercase; color:#888; border-bottom:1px solid #111; padding-bottom:2px; margin-bottom:3px; }
+</style>
+</head>
+<html data-theme="luxury">
+<body class="bg-base-200 text-base-content">
+<main class="mx-auto max-w-6xl p-5 lg:p-9">
+
+  <!-- HERO -->
+  <header class="mb-8">
+    <div class="flex flex-wrap items-center gap-3 mb-3">
+      <span class="badge badge-primary badge-lg">Implementation Plan</span>
+      <span class="badge badge-soft">2026-07-09</span>
+      <span class="badge badge-success">✓ Implemented (defaults) · hidden-iframe print</span>
+    </div>
+    <h1 class="text-3xl lg:text-4xl font-black leading-tight">Print the full product list</h1>
+    <p class="mt-3 text-base-content/70 max-w-3xl">
+      A one-click <strong>compact, multi-column stock sheet</strong> (Name · Code · Qty) covering the
+      <em>entire</em> catalogue — so staff print a physical list instead of paging through the system.
+      Persisted for git at <code class="mono text-primary">docs/plans/2026-07-09-product-full-list-print.md</code>.
+    </p>
+  </header>
+
+  <!-- QUICK STATS -->
+  <div class="stats stats-vertical sm:stats-horizontal shadow bg-base-100 w-full mb-9">
+    <div class="stat">
+      <div class="stat-title">Prints today</div>
+      <div class="stat-value text-error">10<span class="text-lg">/page only</span></div>
+      <div class="stat-desc">DataTable is server-side paginated</div>
+    </div>
+    <div class="stat">
+      <div class="stat-title">Files to change</div>
+      <div class="stat-value text-primary">4</div>
+      <div class="stat-desc">route · controller · view · button</div>
+    </div>
+    <div class="stat">
+      <div class="stat-title">Est. density</div>
+      <div class="stat-value">~150<span class="text-lg">–180</span></div>
+      <div class="stat-desc">products per A4 page (3 columns)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-title">DB / build changes</div>
+      <div class="stat-value text-success">0</div>
+      <div class="stat-desc">pure Blade + inline CSS</div>
+    </div>
+  </div>
+
+  <!-- WHY IT BREAKS -->
+  <section class="mb-10">
+    <h2 class="text-xl font-bold mb-1">Why the current button prints only 10</h2>
+    <p class="text-base-content/60 text-sm mb-5">The question this answers: where does the "10 at a time" limit come from?</p>
+    <div class="flex flex-col gap-5">
+      <div class="card card-border bg-base-100">
+        <div class="card-body items-center">
+          <pre class="mermaid w-full"></pre>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3">
+        <div class="alert alert-error alert-soft items-start">
+          <div>
+            <h3 class="font-bold">Root cause · server-side pagination</h3>
+            <p class="text-sm mt-1">The table sets <code class="mono">serverSide: true</code>
+            (<code class="mono">index.blade.php:310</code>). Only the current page's 10 rows are ever
+            fetched — the full set never lives in the browser.</p>
+          </div>
+        </div>
+        <div class="alert alert-warning alert-soft items-start">
+          <div>
+            <h3 class="font-bold">The print button captures only what's visible</h3>
+            <p class="text-sm mt-1">The toolbar print icon (<code class="mono">index.blade.php:420-427</code>)
+            uses <code class="mono">exportOptions: { rows: ':visible' }</code> → those same 10 rows.</p>
+          </div>
+        </div>
+        <div class="alert alert-info alert-soft items-start">
+          <div>
+            <h3 class="font-bold">So a tweak won't do</h3>
+            <p class="text-sm mt-1"><code class="mono">rows:{page:'all'}</code> can't help — with server-side
+            processing there's no full dataset client-side. We need a <strong>separate data path</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH COMPARISON -->
+  <section class="mb-10">
+    <h2 class="text-xl font-bold mb-1">Decision · how to get the full list onto paper</h2>
+    <p class="text-base-content/60 text-sm mb-5">Three routes considered. One is clearly preferred.</p>
+    <div class="grid lg:grid-cols-3 gap-5 items-stretch">
+
+      <div class="card card-border bg-base-100 ring-2 ring-primary relative">
+        <div class="absolute -top-3 left-4 badge badge-primary">Recommended</div>
+        <div class="card-body">
+          <h3 class="card-title text-base">A · Dedicated print view</h3>
+          <p class="text-sm text-base-content/70">New route + controller method + standalone Blade page that
+          queries <em>all</em> products and auto-prints. Mirrors the existing
+          <code class="mono">print_barcode</code> pattern already in the codebase.</p>
+          <ul class="text-sm mt-2 space-y-1">
+            <li>✅ Pulls full list from DB, bypassing pagination</li>
+            <li>✅ Only Name/Code/Qty — compact by construction</li>
+            <li>✅ Scales to thousands; server-rendered</li>
+            <li>✅ Follows an existing precedent</li>
+          </ul>
+          <div class="mt-3"><span class="badge badge-soft badge-success">Low risk</span> <span class="badge badge-soft">4 files</span></div>
+        </div>
+      </div>
+
+      <div class="card card-border bg-base-100 opacity-90">
+        <div class="card-body">
+          <h3 class="card-title text-base">B · Length "All" + reuse print btn</h3>
+          <p class="text-sm text-base-content/70">Set page length to <code class="mono">-1</code> so ajax fetches
+          everything, then use the built-in print button.</p>
+          <ul class="text-sm mt-2 space-y-1">
+            <li>⚠️ Renders 1000s of heavy DOM rows client-side — slow</li>
+            <li>⚠️ Includes images, actions, all 12 columns</li>
+            <li>⚠️ Not the compact 3-field sheet wanted</li>
+          </ul>
+          <div class="mt-3"><span class="badge badge-soft badge-warning">Rejected</span></div>
+        </div>
+      </div>
+
+      <div class="card card-border bg-base-100 opacity-90">
+        <div class="card-body">
+          <h3 class="card-title text-base">C · Reuse PDF export</h3>
+          <p class="text-sm text-base-content/70">Lean on the existing DataTables PDF button with length "All".</p>
+          <ul class="text-sm mt-2 space-y-1">
+            <li>⚠️ Same heaviness as B</li>
+            <li>⚠️ Embeds images, all columns</li>
+            <li>⚠️ Not a dense name/code/qty stock sheet</li>
+          </ul>
+          <div class="mt-3"><span class="badge badge-soft badge-warning">Rejected</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROPOSAL: FILES -->
+  <section class="mb-10">
+    <h2 class="text-xl font-bold mb-1">The proposal · Option A in detail</h2>
+    <p class="text-base-content/60 text-sm mb-5">Four changes, each following existing conventions in this repo.</p>
+    <ul class="steps steps-vertical lg:steps-horizontal w-full mb-6">
+      <li class="step step-primary">Route</li>
+      <li class="step step-primary">Controller</li>
+      <li class="step step-primary">Print view</li>
+      <li class="step step-primary">Toolbar button</li>
+    </ul>
+
+    <div class="grid gap-4">
+      <div class="card card-border bg-base-100"><div class="card-body py-4">
+        <div class="flex items-center gap-2 mb-1"><span class="badge badge-primary">1</span>
+          <span class="mono text-sm text-primary">routes/web.php</span>
+          <span class="badge badge-soft badge-xs">before the resource route (line 105)</span></div>
+        <p class="text-sm text-base-content/70">Add a named GET route beside the sibling <code class="mono">products/*</code> routes. Must sit
+        <strong>before</strong> <code class="mono">Route::resource('products', …)</code> or <code class="mono">products/{product}</code> shadows it.</p>
+      </div></div>
+
+      <div class="card card-border bg-base-100"><div class="card-body py-4">
+        <div class="flex items-center gap-2 mb-1"><span class="badge badge-primary">2</span>
+          <span class="mono text-sm text-primary">ProductController@printProductList()</span></div>
+        <p class="text-sm text-base-content/70">Gated behind the <code class="mono">products-index</code> permission (same guard as
+        <code class="mono">index()</code>). Lightweight query — 3 columns only.</p>
+      </div></div>
+
+      <div class="card card-border bg-base-100"><div class="card-body py-4">
+        <div class="flex items-center gap-2 mb-1"><span class="badge badge-primary">3</span>
+          <span class="mono text-sm text-primary">resources/views/product/print_list.blade.php</span>
+          <span class="badge badge-soft badge-xs">new</span></div>
+        <p class="text-sm text-base-content/70">Standalone printable page, inline CSS, auto <code class="mono">window.print()</code> on load.
+        On <code class="mono">afterprint</code> it <strong>cleans up</strong> — removes its hidden iframe
+        (<code class="mono">window.frameElement</code>) or closes the tab if opened standalone; <code class="mono">matchMedia('print')</code> fallback included.</p>
+      </div></div>
+
+      <div class="card card-border bg-base-100"><div class="card-body py-4">
+        <div class="flex items-center gap-2 mb-1"><span class="badge badge-primary">4</span>
+          <span class="mono text-sm text-primary">index.blade.php · buttons:[]</span></div>
+        <p class="text-sm text-base-content/70">Custom toolbar button (beside pdf/csv/print, title "Print full stock list") whose
+        <code class="mono">action</code> injects a <strong>hidden <code class="mono">&lt;iframe&gt;</code></strong> pointing at
+        <code class="mono">route('product.printList')</code> — so the dialog overlays this page and <strong>no separate tab</strong> is left open.</p>
+      </div></div>
+    </div>
+
+    <div class="mt-5">
+      <p class="text-sm font-semibold mb-2 text-base-content/70">Controller query (the heart of it):</p>
+      <div id="code-query"></div>
+    </div>
+  </section>
+
+  <!-- LAYOUT MOCKUP -->
+  <section class="mb-10">
+    <h2 class="text-xl font-bold mb-1">What the printed page looks like</h2>
+    <p class="text-base-content/60 text-sm mb-5">Compact, multi-column, Name · Code · Qty only. Mockup below uses sample data at ~3 columns.</p>
+    <div class="mockup-window border border-base-content/10 bg-base-300">
+      <div class="px-4 pb-4">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div class="shop">ACME MART — Stock List</div>
+            <div class="meta">Printed 2026-07-09 · 21 products · sorted by name</div>
+          </div>
+          <div class="sheet-cols" id="mock-cols"></div>
+        </div>
+      </div>
+    </div>
+    <p class="text-xs text-base-content/50 mt-2">A4 portrait · 8mm margins · ~9–10px font · <code class="mono">column-count: {{ $columns }}</code> (configurable, default 3) · est. 150–180 rows/page at 3 cols.</p>
+  </section>
+
+  <!-- OPEN DECISIONS (input) -->
+  <section class="mb-10" data-theme="night">
+    <div class="rounded-box bg-base-100 p-6 border border-base-content/10">
+      <h2 class="text-xl font-bold mb-1">3 decisions before I code</h2>
+      <p class="text-base-content/60 text-sm mb-5">Pick per question and queue it, or just queue "all defaults" at the bottom. Defaults are pre-selected.</p>
+
+      <div class="alert alert-success alert-soft mb-5 items-start">
+        <div>
+          <h3 class="font-bold text-sm">✔ Decision 1 · Columns per page — resolved</h3>
+          <p class="text-sm mt-1">Per your feedback, the column count is a <strong>single configurable variable</strong>
+          <code class="mono">$columns = 3;</code> in the controller, passed to the view as
+          <code class="mono">column-count: {{ $columns }}</code>. Switch 3 ↔ 4 (or any value) by editing one line — no template changes.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <form class="card card-border bg-base-200" data-lavish-question="variants"
+          onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('variants'); if(v) window.lavish.queuePrompt('Qty handling: '+v,{tag:'choice',text:'Qty: '+v,element:event.currentTarget,data:{question:'variants',answer:v}});">
+          <div class="card-body py-4">
+            <h3 class="font-bold text-sm">2 · Variants</h3>
+            <label class="flex items-center gap-2 text-sm"><input type="radio" name="variants" value="product-level total qty" class="radio radio-sm radio-primary" checked> Total qty per product <span class="badge badge-xs badge-soft">default</span></label>
+            <label class="flex items-center gap-2 text-sm"><input type="radio" name="variants" value="break out per-variant lines" class="radio radio-sm"> Per-variant lines</label>
+            <button class="btn btn-primary btn-xs mt-2 w-fit" type="submit">Queue answer</button>
+          </div>
+        </form>
+
+        <form class="card card-border bg-base-200" data-lavish-question="filtering"
+          onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('filtering'); if(v) window.lavish.queuePrompt('Filtering: '+v,{tag:'choice',text:'Filter: '+v,element:event.currentTarget,data:{question:'filtering',answer:v}});">
+          <div class="card-body py-4">
+            <h3 class="font-bold text-sm">3 · Filtering</h3>
+            <label class="flex items-center gap-2 text-sm"><input type="radio" name="filtering" value="whole list, ignore current filter" class="radio radio-sm radio-primary" checked> Whole list <span class="badge badge-xs badge-soft">default</span></label>
+            <label class="flex items-center gap-2 text-sm"><input type="radio" name="filtering" value="respect current search/category filter" class="radio radio-sm"> Respect current filter</label>
+            <button class="btn btn-primary btn-xs mt-2 w-fit" type="submit">Queue answer</button>
+          </div>
+        </form>
+
+        <form class="card card-border bg-base-200" data-lavish-question="button"
+          onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('button'); if(v) window.lavish.queuePrompt('Button placement: '+v,{tag:'choice',text:'Button: '+v,element:event.currentTarget,data:{question:'button',answer:v}});">
+          <div class="card-body py-4">
+            <h3 class="font-bold text-sm">4 · Button placement</h3>
+            <label class="flex items-center gap-2 text-sm"><input type="radio" name="button" value="in the DataTables toolbar group" class="radio radio-sm radio-primary" checked> In toolbar group <span class="badge badge-xs badge-soft">default</span></label>
+            <label class="flex items-center gap-2 text-sm"><input type="radio" name="button" value="standalone button above the table" class="radio radio-sm"> Standalone above table</label>
+            <button class="btn btn-primary btn-xs mt-2 w-fit" type="submit">Queue answer</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="divider"></div>
+      <div class="flex flex-wrap gap-3 items-center">
+        <button class="btn btn-success" data-lavish-action
+          onclick="window.lavish.queuePrompt('Go with all defaults (configurable $columns variable defaulting to 3, product-level total qty, whole list ignoring filter, button in the DataTables toolbar group) and implement the print feature.',{tag:'approve',text:'Approved — all defaults, implement'});">
+          ✅ Approve all defaults &amp; implement
+        </button>
+        <span class="text-sm text-base-content/50">Queues one clear instruction. Then press <strong>Send to Agent</strong>.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section class="mb-6">
+    <h2 class="text-xl font-bold mb-3">Risks &amp; notes</h2>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="alert alert-warning alert-soft items-start"><div><h3 class="font-bold text-sm">Route ordering</h3><p class="text-sm">Must precede <code class="mono">Route::resource('products')</code> or <code class="mono">products/{product}</code> captures it.</p></div></div>
+      <div class="alert alert-info alert-soft items-start"><div><h3 class="font-bold text-sm">Large catalogues</h3><p class="text-sm">Server-rendered handles thousands; browser print spooling is the only limit.</p></div></div>
+      <div class="alert alert-info alert-soft items-start"><div><h3 class="font-bold text-sm">qty semantics</h3><p class="text-sm">Product <code class="mono">qty</code> is the rolled-up figure; per-warehouse breakdown is out of scope.</p></div></div>
+    </div>
+    <p class="text-xs text-base-content/40 mt-6">Design source: Lavish-recommended Tailwind v4 + DaisyUI v5 (luxury theme) — this is a plan/review surface and the print sheet is a brand-new page with no existing SalePro design system to match. Every file/line claim was verified against the repo.</p>
+  </section>
+
+</main>
+
+<!-- Mermaid diagram -->
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.esm.min.mjs";
+  const g = `flowchart LR
+    A["Product list"] --> B["DataTable serverSide"]
+    B -->|ajax| C["1 page = 10 rows"]
+    C --> D["10 rows in DOM"]
+    D --> E["Print btn visible"]
+    E --> F["Prints 10 only"]
+    A -.new.-> G["Route print_list"]
+    G --> H["Query ALL products"]
+    H --> I["Compact sheet"]`;
+  document.querySelector(".mermaid").textContent = g;
+  mermaid.initialize({
+    startOnLoad:true, theme:"dark", securityLevel:"strict",
+    flowchart:{ htmlLabels:false, wrap:true, useMaxWidth:true, nodeSpacing:30, rankSpacing:45 },
+    themeVariables:{ fontSize:"12px" }
+  });
+</script>
+
+<!-- Code render via @pierre/diffs -->
+<script type="module">
+  import { File } from "https://esm.sh/@pierre/diffs@1.2.10?bundle";
+  const contents = `public function printProductList()
+{
+    $role = Role::find(Auth::user()->role_id);
+    if (!$role->hasPermissionTo('products-index')) {
+        return redirect()->back()
+            ->with('not_permitted', 'Sorry! You are not allowed to access this module');
+    }
+
+    $columns = 3; // configurable — switch 3 <-> 4 (or any value) in one place
+
+    $products = Product::where('is_active', true)
+        ->select('id', 'name', 'code', 'qty')
+        ->orderBy('name')
+        ->get();
+
+    return view('product.print_list', compact('products', 'columns'));
+}
+`;
+  new File({ theme:{ light:"github-light", dark:"github-dark" }, themeType:"dark", overflow:"wrap" })
+    .render({ containerWrapper: document.querySelector("#code-query"),
+      file: { name: "app/Http/Controllers/ProductController.php", contents } });
+</script>
+
+<!-- Sample data for the print mockup -->
+<script>
+  const sample = [
+    ["Blue T-Shirt","TS-1001",42],["Red Hoodie","HD-2210",8],["Denim Jeans 32","DJ-3200",15],
+    ["Sports Cap","CP-0450",120],["Leather Belt","BL-7788",33],["Wool Scarf","SC-9001",5],
+    ["Running Shoes 9","RS-4409",21],["Cotton Socks","SK-0012",300],["Formal Shirt L","FS-5521",17],
+    ["Winter Gloves","GL-6640",9],["Sunglasses UV","SG-3311",56],["Backpack 20L","BP-8080",12],
+    ["Ankle Boots 8","AB-1190",6],["Silk Tie Navy","TI-2020",44],["Rain Jacket M","RJ-7712",3],
+    ["Beanie Grey","BN-0303",88],["Polo Shirt XL","PL-6006",25],["Chino Pants 34","CH-4141",19],
+    ["Flip Flops 10","FF-5050",210],["Travel Mug","TM-9999",64],["Phone Case Pro","PC-1212",130],
+  ];
+  const box = document.getElementById("mock-cols");
+  box.insertAdjacentHTML("beforeend",
+    `<div class="sheet-colhdr"><span>Code</span><span>Name</span><span>Qty</span></div>`);
+  box.insertAdjacentHTML("beforeend", sample.map(([n,c,q]) =>
+    `<div class="sheet-row"><span class="c">${c}</span><span class="n">${n}</span><span class="q">${q}</span></div>`).join(""));
+</script>
+</body>
+</html>
