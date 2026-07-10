@@ -1739,7 +1739,11 @@ class SaleController extends Controller
             $numberTransformer = $numberToWords->getNumberTransformer(\App::getLocale());
         $numberInWords = $numberTransformer->toWords($lims_sale_data->grand_total);
 
-        return view('sale.invoice', compact('lims_sale_data', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords'));
+        // Single-variable switch (config/invoice.php -> INVOICE_LAYOUT): restore the classic
+        // receipt or use the shop's pre-printed layout overlay without touching call sites.
+        $invoiceView = config('invoice.layout') === 'custom' ? 'sale.invoice_custom' : 'sale.invoice';
+
+        return view($invoiceView, compact('lims_sale_data', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords'));
     }
 
     public function addPayment(Request $request)

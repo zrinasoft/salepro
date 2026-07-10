@@ -10,6 +10,25 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/), 
 
 ## [Unreleased]
 
+### 2026-07-10 - Pre-printed invoice layout overlay (overprint)
+
+**Summary:** `gen_invoice` can now render onto a shop's pre-printed bill paper instead of the plain white receipt, switchable with one config value.
+
+**What prompted the change:**
+- A shop uses custom pre-printed bill books (Ahmad Battery layout) and wants sale data
+  printed into the existing cells, not a generic thermal receipt.
+
+**Problem solved:**
+- New `config/invoice.php` (`INVOICE_LAYOUT` env) switches `SaleController@genInvoice`
+  between the classic `sale.invoice` and the new `sale.invoice_custom` view — old receipts
+  restore instantly by flipping one variable (default stays `default`).
+- `sale.invoice_custom` shows `public/invoice-layout.jpeg` as an on-screen alignment
+  background and overlays only the data that exists on the paper: item qty / description /
+  rate / amount, total, date, customer name. No payment/paid-by, barcode, or QR.
+- Printing outputs text only (background removed) so it lands on the physical pre-printed
+  paper; all coordinates are % of the sheet with a CSS-variable tuning block. Paper defaults
+  to A6 (matches the scan aspect), configurable in mm.
+
 ### Fixed
 - **Asset & upload 404s** (unstyled app, broken images). After moving to
   Laravel's standard `public/` document root, the legacy hardcoded `/public/…`
